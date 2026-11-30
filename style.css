@@ -488,9 +488,15 @@ body.kontakt a.om-skip,body.kontakt a.om-skip:hover{color:var(--ink)}
 .om-case-photo{position:relative;min-height:260px}
 .om-case-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 60%}
 .om-case a:focus-visible{outline-color:var(--lime)}
+.om-case + .om-case{margin-top:24px}
+.om-case--rev{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.om-case--rev .om-case-photo{order:-1}
+.om-case--rev .om-case-photo img{object-position:50% 40%}
+.om-case-logo--tall{padding:6px 10px}
+.om-case-logo--tall img{height:52px}
 .om-biz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 @media (max-width:860px){
-  .om-case{grid-template-columns:1fr}
+  .om-case,.om-case--rev{grid-template-columns:1fr}
   .om-case-photo{order:-1;min-height:0;aspect-ratio:2/1}
   .om-biz{grid-template-columns:1fr}
 }
