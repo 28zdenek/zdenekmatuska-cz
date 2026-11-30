@@ -10,6 +10,36 @@
       "panspocital",
       "yezedo",
       "kosik"
+    ],
+    "tvorba-webovych-stranek-mikulov": [
+      "kosik",
+      "ukosiku",
+      "yezedo"
+    ],
+    "tvorba-webovych-stranek-hustopece": [
+      "kosik",
+      "yezedo",
+      "filipkova"
+    ],
+    "tvorba-webovych-stranek-kyjov": [
+      "yezedo",
+      "filipkova",
+      "kosik"
+    ],
+    "tvorba-webovych-stranek-znojmo": [
+      "kosik",
+      "ajmanagement",
+      "ukosiku"
+    ],
+    "tvorba-webovych-stranek-uherske-hradiste": [
+      "panspocital",
+      "filipkova",
+      "ajmanagement"
+    ],
+    "tvorba-webovych-stranek-vyskov": [
+      "yezedo",
+      "panspocital",
+      "filipkova"
     ]
   },
   "reference": [
@@ -35,6 +65,28 @@
         "Kalkulačky"
       ],
       "novinka": true
+    },
+    {
+      "id": "skoupil",
+      "nazev": "Rodinné vinařství Skoupil",
+      "url": "https://eshop.skoupil.com/",
+      "typ": "E-shop vinařství",
+      "misto": "Velké Bílovice",
+      "rok": "2026",
+      "obrazek": "/images/skoupil-vina.webp",
+      "obrazek_rozmer": [
+        684,
+        900
+      ],
+      "zadani": "zvednout prodeje e-shopu rodinného vinařství a zrychlit ho.",
+      "vysledek": "rychlejší e-shop, lehčí fotky a lepší stránka produktu na mobilu, k tomu reklama na Facebooku a Instagramu a e-maily. V listopadu 2026 4,8× víc objednávek než v říjnu.",
+      "vysledek_kratce": "4,8× víc objednávek",
+      "stitky": [
+        "E-shop",
+        "Rychlost webu",
+        "Meta reklama",
+        "E-maily"
+      ]
     },
     {
       "id": "filipkova",
@@ -106,7 +158,7 @@
       "url": "https://www.kosikvinarstvi.cz",
       "typ": "E-shop vinařství",
       "misto": "Tvrdonice",
-      "rok": "",
+      "rok": "od 2026",
       "obrazek": "/images/kosik-vinarstvi-web.webp",
       "obrazek_rozmer": [
         1200,

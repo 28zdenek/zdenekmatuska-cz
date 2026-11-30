@@ -123,6 +123,8 @@ body.kontakt a:focus-visible,body.kontakt button:focus-visible{outline-color:var
 .c83{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid var(--line)}
 .c84{font-size:15px;font-weight:600}
 .c85{height:22px;max-width:110px;width:auto;object-fit:contain;flex-shrink:0}
+.c85.c85-sq{height:44px}
+.c85.c85-tall{height:32px}
 .c86{font-size:16px;line-height:1.65;color:var(--ink);margin:0 0 28px;flex:1}
 .c87{font-size:14px;font-weight:600;letter-spacing:0.04em;color:var(--muted);flex-shrink:0}
 .c88{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;justify-content:space-between;margin-bottom:48px}
@@ -506,3 +508,5 @@ body.kontakt a.om-skip,body.kontakt a.om-skip:hover{color:var(--ink)}
 .om-home-local a{color:var(--lime)}
 .om-home-local a:hover{text-decoration:underline}
 .om-home-local a:focus-visible{outline-color:var(--lime)}
+.mesta-odkazy{margin-top:16px}
+.mesta-odkazy a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px}
