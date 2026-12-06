@@ -49,11 +49,11 @@ def build(m):
     s = rep(s, '<span class="c7">Online marketing Hodonín</span>', f'<span class="c7">Online marketing {m["mesto"]}</span>')
     s = rep(s, '<h1 class="c213">Online marketing Hodonín od', f'<h1 class="c213">Online marketing {m["mesto"]} od')
     s = sub1(s, r'(<p class="c133">).*?( <a href="#sluzby")', lambda x: x.group(1) + m["hero"] + x.group(2))
-    s = rep(s, 'alt="Zdeněk Matuška, online marketing pro firmy z Hodonína"', f'alt="Zdeněk Matuška, online marketing pro firmy z {m["mesto_gen"]}"')
+    s = rep(s, 'alt="Zdeněk Matuška, online marketing pro firmy z Hodonína"', f'alt="Zdeněk Matuška, online marketing pro firmy {m.get("z", "z " + m["mesto_gen"])}"')
     # --- reference, služby
     s = sub1(s, r'(<h2 id="reference" class="c215">Reference z online marketingu</h2>\n    <p class="c216">).*?(</p>)', lambda x: x.group(1) + m["ref_p"] + x.group(2))
     s = sub1(s, r'<h2 class="c215">Online marketing pro firmy z Hodonína: co dělám</h2>\n    <p class="c216">.*?</p>',
-             f'<h2 class="c215">Online marketing pro firmy z {m["mesto_gen"]}: co dělám</h2>\n    <p class="c216">{m["sluzby_p"]}</p>')
+             f'<h2 class="c215">Online marketing pro firmy {m.get("z", "z " + m["mesto_gen"])}: co dělám</h2>\n    <p class="c216">{m["sluzby_p"]}</p>')
     s = sub1(s, r'(<h3 class="c217">Místní vyhledávání</h3>\n        <p class="c33">).*?(</p>)', lambda x: x.group(1) + m["mistni"] + x.group(2))
     # --- místní sekce
     lok = f'      <h2 class="c223">{m["lokal_h2"]}</h2>\n'
@@ -76,7 +76,7 @@ def build(m):
     s = rep(s, f'<a href="{W}/tvorba-webovych-stranek-hodonin/" class="c102">Tvorba webů</a>', f'<a href="{W}/{m["tvorba"]}/" class="c102">Tvorba webů</a>')
     # kontrola: Hodonín smí zůstat jen v odkazech patičky a v souvisejících kartách
     main = s[s.index("<main"):s.index('<section class="c70" style="padding-top:0">\n    <h2 class="c204">')]
-    zbytky = [l.strip()[:90] for l in main.split("\n") if re.search(r"Hodon|Mutěnic|Baťov", l)]
+    zbytky = [l.strip()[:90] for l in main.split("\n") if re.search(m.get("zakazane", r"Hodon|Mutěnic|Baťov"), l)]
     assert not zbytky, zbytky
     out = os.path.join(ROOT, m["slug"], "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)

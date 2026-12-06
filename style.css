@@ -547,3 +547,5 @@ body.kontakt a.om-skip,body.kontakt a.om-skip:hover{color:var(--ink)}
   .om-reviews>*{scroll-snap-align:start}
 }
 .om-hero-proof span{display:block}
+.om-dark-link{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.om-text-link{color:var(--forest);font-weight:500;text-decoration:underline;text-underline-offset:3px}
