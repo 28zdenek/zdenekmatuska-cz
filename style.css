@@ -510,3 +510,40 @@ body.kontakt a.om-skip,body.kontakt a.om-skip:hover{color:var(--ink)}
 .om-home-local a:focus-visible{outline-color:var(--lime)}
 .mesta-odkazy{margin-top:16px}
 .mesta-odkazy a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 2026-12-06: Online marketing Hodonín po auditu ---------- */
+.c214{position:relative}
+.c131:has(.om-bubble){padding-bottom:clamp(72px,9vw,124px)}
+.c80 .c190{flex:1}
+.c85.c85-kosik{height:26px;max-width:120px}
+.c85.c85-rixo{height:22px}
+.om-hero-link{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.om-process-cta{margin-top:40px}
+.c222{max-width:1152px}
+.c224,.c225{max-width:760px}
+.om-case-stats div{justify-content:flex-end}
+@media (max-width:1100px){.c22{right:0}}
+@media (max-width:860px){.om-bubble{position:static;right:auto;bottom:auto;max-width:none;margin-top:16px}}
+@media (max-width:640px){.c214 .c20{aspect-ratio:4/3}}
+@media (max-width:480px){
+  .om-case-stats{grid-template-columns:1fr}
+  .om-case-stats div{flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:12px}
+  .om-case-eyebrow{font-size:13px}
+}
+.om-reviews{grid-template-columns:1fr}
+@media (min-width:900px){.om-reviews{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.om-hero-proof{margin:24px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.om-hero-proof a{color:inherit;text-decoration:none}
+.om-hero-proof strong{color:var(--forest)}
+.om-hero-proof a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.c160.om-reviews-title{margin-bottom:12px}
+.om-google-rating{margin:0 0 32px;font-size:15px;color:var(--muted)}
+.om-google-rating a{color:inherit}
+.om-google-rating strong{color:var(--ink)}
+.om-stars{color:#F2B705;letter-spacing:2px}
+@media (max-width:640px){
+  .om-reviews{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -24px;padding:4px 24px 20px;scrollbar-width:none}
+  .om-reviews::-webkit-scrollbar{display:none}
+  .om-reviews>*{scroll-snap-align:start}
+}
+.om-hero-proof span{display:block}
