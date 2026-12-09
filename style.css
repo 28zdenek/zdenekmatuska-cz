@@ -561,3 +561,7 @@ body.kontakt a.om-skip,body.kontakt a.om-skip:hover{color:var(--ink)}
 .om-article code{font-size:.9em;background:var(--bg,#FAFCE8);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 .om-fig .om-fig-tall{display:none;max-width:400px;margin:0 auto}
 @media (max-width:640px){.om-fig .om-fig-wide{display:none}.om-fig .om-fig-tall{display:block}}
+.om-card-links .om-stretch{display:block}
+.om-card-links .om-stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.om-card-links .om-card-sub{display:block;margin-top:8px;position:relative;z-index:1}
+.om-card-links a:hover{text-decoration:underline}
