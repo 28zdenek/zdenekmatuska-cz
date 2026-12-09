@@ -555,3 +555,9 @@ body.kontakt a.om-skip,body.kontakt a.om-skip:hover{color:var(--ink)}
 .om-article .om-hub ol{margin:0;padding-left:22px;font-size:16px;line-height:1.5}
 .om-article .om-hub li{margin-bottom:6px}
 .om-hub span[aria-current]{font-weight:600;color:var(--forest)}
+.om-fig{margin:8px 0 32px;padding:20px;border:1px solid var(--line-2);border-radius:16px;background:#fff}
+.om-fig svg{display:block;width:100%;height:auto}
+.om-fig figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:12px;text-align:center}
+.om-article code{font-size:.9em;background:var(--bg,#FAFCE8);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.om-fig .om-fig-tall{display:none;max-width:400px;margin:0 auto}
+@media (max-width:640px){.om-fig .om-fig-wide{display:none}.om-fig .om-fig-tall{display:block}}
