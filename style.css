@@ -565,3 +565,16 @@ body.kontakt a.om-skip,body.kontakt a.om-skip:hover{color:var(--ink)}
 .om-card-links .om-stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .om-card-links .om-card-sub{display:block;margin-top:8px;position:relative;z-index:1}
 .om-card-links a:hover{text-decoration:underline}
+.om-article ol.om-steps{list-style:none;padding:0;margin:0 0 28px 8px;border-left:3px solid var(--forest-2)}
+.om-article ol.om-steps li{position:relative;padding:0 0 18px 24px;margin:0}
+.om-article ol.om-steps li::before{content:"";position:absolute;left:-9px;top:8px;width:15px;height:15px;border-radius:50%;background:#D2F24C;border:2px solid var(--forest-2)}
+.om-steps-t{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--forest-2)}
+.om-calc{border:1px solid var(--line-2);border-left:4px solid #D2F24C;border-radius:16px;background:#fff;padding:22px;margin:8px 0 28px}
+.om-calc-t{font-weight:600;font-size:17px;margin-bottom:14px;color:var(--ink)}
+.om-calc-g{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+@media (max-width:560px){.om-calc-g{grid-template-columns:1fr}}
+.om-calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-2)}
+.om-calc input{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line-2);border-radius:10px;background:#FAFCE8;color:var(--ink)}
+.om-calc input:focus-visible{outline:2px solid var(--forest-2);outline-offset:1px}
+.om-article .om-calc-r{margin:18px 0 6px;font-size:17px}
+.om-article .om-calc-n{margin:0;font-size:14px;color:var(--muted)}
