@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GA4 pro e-shop: nastavení nákupů krok za krokem (2027)</title>
+<meta name="description" content="Jak nastavit GA4 pro e-shop na Upgates nebo Shoptetu: služba, datový stream, GTM, události view_item až purchase, souhlasy, kontrola v DebugView a časté chyby.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.zdenekmatuska.cz/ga4/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Zdeněk Matuška">
+<meta property="og:title" content="GA4 pro e-shop: nastavení nákupů krok za krokem (2027)">
+<meta property="og:description" content="Jak nastavit GA4 pro e-shop na Upgates nebo Shoptetu: služba, datový stream, GTM, události view_item až purchase, souhlasy, kontrola v DebugView a časté chyby.">
+<meta property="og:url" content="https://www.zdenekmatuska.cz/ga4/">
+<meta property="og:image" content="https://www.zdenekmatuska.cz/images/ga4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.zdenekmatuska.cz/images/ga4.jpg">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-700-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=20261210a">
+<script src="/script.js" defer></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "GA4 pro e-shop: nastavení nákupů krok za krokem (Upgates, Shoptet)", "description": "Jak nastavit GA4 pro e-shop na Upgates nebo Shoptetu: služba, datový stream, GTM, události view_item až purchase, souhlasy, kontrola v DebugView a časté chyby.", "image": "https://www.zdenekmatuska.cz/images/ga4.jpg", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "cs-CZ", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.zdenekmatuska.cz/ga4/"}, "author": {"@id": "https://www.zdenekmatuska.cz/#zdenek"}, "publisher": {"@id": "https://www.zdenekmatuska.cz/#zdenek"}}, {"@type": "Person", "@id": "https://www.zdenekmatuska.cz/#zdenek", "name": "Zdeněk Matuška", "jobTitle": "Marketingový stratég a affiliate manažer", "url": "https://www.zdenekmatuska.cz/", "email": "jsem@zdenekmatuska.cz", "telephone": "+420737462274", "image": "https://www.zdenekmatuska.cz/images/zdenek.webp", "knowsAbout": ["affiliate marketing", "výkonnostní marketing", "e-mail marketing", "Meta Ads"], "sameAs": ["https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domů", "item": "https://www.zdenekmatuska.cz/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.zdenekmatuska.cz/blog/"}, {"@type": "ListItem", "position": 3, "name": "GA4 pro e-shop: nastavení nákupů krok za krokem (Upgates, Shoptet)", "item": "https://www.zdenekmatuska.cz/ga4/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Je GA4 zdarma?", "acceptedAnswer": {"@type": "Answer", "text": "Standardní verze ano. Placená je Google Analytics 360, která má například delší uchovávání dat (26, 38 nebo 50 měsíců)."}}, {"@type": "Question", "name": "Musím pro GA4 používat Google Tag Manager?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Stačí nativní napojení platformy. GTM se vyplatí, když měříte víc nástrojů nebo potřebujete mít kontrolu nad tím, co přesně se posílá."}}, {"@type": "Question", "name": "Za jak dlouho uvidím první data?", "acceptedAnswer": {"@type": "Answer", "text": "V DebugView a v přehledu V reálném čase hned po testovací návštěvě. Zpracované standardní přehledy se plní později, proto nastavení testujte v DebugView."}}, {"@type": "Question", "name": "Proč GA4 ukazuje méně nákupů než e-shop?", "acceptedAnswer": {"@type": "Answer", "text": "Část návštěvníků odmítne cookies nebo blokuje měření. Pokud rozdíl náhle vzroste, zkontrolujte, jestli se purchase odesílá i u plateb přes platební bránu, kde se zákazník vrací na web."}}, {"@type": "Question", "name": "Proč GA4 ukazuje víc nákupů než e-shop?", "acceptedAnswer": {"@type": "Answer", "text": "Skoro vždy duplicita: dvojí instalace, nebo purchase při každém zobrazení děkovací stránky. Zkontrolujte transaction_id v DebugView."}}, {"@type": "Question", "name": "Mám tržby v GA4 posílat s DPH, nebo bez?", "acceptedAnswer": {"@type": "Answer", "text": "Bez. Google doporučuje value bez daně a dopravy a tržby bez DPH potřebujete i pro výpočet návratnosti reklamy."}}, {"@type": "Question", "name": "Co jsou klíčové události?", "acceptedAnswer": {"@type": "Answer", "text": "Nový název pro to, čemu GA4 dřív říkalo konverze. U e-shopu je to hlavně purchase."}}]}]}
+</script>
+</head>
+<body>
+<a href="#obsah" class="om-skip">Přeskočit na obsah</a>
+<div class="c1">
+
+  <nav class="c2 om-nav" aria-label="Hlavní navigace">
+    <div class="c3">
+      <a href="https://www.zdenekmatuska.cz/" class="c4">
+        <img src="/images/logo-matuska.svg" width="258" height="52" alt="Zdeněk Matuška" class="c266">
+      </a>
+      <button type="button" class="om-nav-toggle" aria-label="Otevřít menu" aria-expanded="false" aria-controls="om-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      <div class="c111 om-nav-links" id="om-menu">
+        <a href="https://www.zdenekmatuska.cz/affiliate-manazer/" class="c7">Affiliate manažer</a>
+        <a href="https://www.zdenekmatuska.cz/#sluzby" class="c7">Služby</a>
+        <a href="https://www.zdenekmatuska.cz/#reference" class="c7">Reference</a>
+        <a href="https://www.zdenekmatuska.cz/blog/" class="c112" aria-current="page">Blog</a>
+        <a href="https://www.zdenekmatuska.cz/kontakt/" class="c7">Kontakt</a>
+      </div>
+      <a href="https://www.zdenekmatuska.cz/kontakt/" class="c128">Napište mi</a>
+    </div>
+  </nav>
+
+  <main id="obsah">
+
+  <article class="om-article c267">
+    <div class="c268">
+      <a href="https://www.zdenekmatuska.cz/" class="c130">Domů</a> › <a href="https://www.zdenekmatuska.cz/blog/" class="c130">Blog</a> › <span class="c7">GA4 pro e-shop</span>
+    </div>
+
+    <div class="c269">Měření</div>
+    <h1 class="c270">GA4 pro e-shop: nastavení nákupů krok za krokem (Upgates, Shoptet)</h1>
+    <div class="c271">Zdeněk Matuška · 10. 12. 2026 · 16 minut čtení</div>
+
+    <img fetchpriority="high" decoding="async" src="/images/ga4.webp" width="1600" height="900" alt="GA4 pro e-shop: přehled nákupů a událostí e-commerce v Google Analytics 4" class="c272">
+
+    <details class="om-toc">
+      <summary>Obsah článku <span class="om-plus" aria-hidden="true">+</span></summary>
+      <ol>
+        <li><a href="#co-je-ga4">Co je GA4 a čím se liší od Universal Analytics</a></li>
+        <li><a href="#zalozeni-sluzby">Založení účtu a služby</a></li>
+        <li><a href="#datovy-stream">Datový stream</a></li>
+        <li><a href="#instalace">Instalace: Google Tag Manager, nebo napojení platformy</a></li>
+        <li><a href="#ecommerce-udalosti">E-commerce události: co a kdy posílat</a></li>
+        <li><a href="#klicove-udalosti">Klíčové události (dříve konverze)</a></li>
+        <li><a href="#consent-mode">Consent Mode v2: základ, který musí sedět</a></li>
+        <li><a href="#uchovani-dat">Uchovávání dat: nastavte 14 měsíců</a></li>
+        <li><a href="#propojeni">Propojení s Google Ads a Search Console</a></li>
+        <li><a href="#kontrola-debugview">Kontrola v DebugView a v přehledu V reálném čase</a></li>
+        <li><a href="#prehledy">Přehledy, které má e-shop sledovat</a></li>
+        <li><a href="#caste-chyby">Nejčastější chyby u e-shopů</a></li>
+        <li><a href="#kontrolni-seznam">Kontrolní seznam GA4 pro e-shop</a></li>
+        <li><a href="#caste-otazky">Časté otázky</a></li>
+        <li><a href="#shrnuti">Shrnutí</a></li>
+      </ol>
+    </details>
+<p><strong>GA4 (Google Analytics 4) je bezplatný nástroj od Googlu, který měří návštěvnost a chování lidí na webu pomocí událostí. Pro e-shop je důležité hlavně to, aby správně měřil nákupy: událost purchase s hodnotou, měnou, číslem objednávky a seznamem produktů. Bez ní GA4 ukazuje návštěvy, ale ne tržby.</strong> Tento návod projde nastavení od založení služby po kontrolu nákupu v DebugView.</p>
+    <p>Měření nastavuju u e-shopů na Upgates, Shoptetu a WooCommerce. GA4 a Google Tag Manager tam běží vedle Meta Pixelu a Conversions API, které posílám přes Stape (server-side GTM). Nejčastěji řeším nákupy, které nesedí s objednávkami v administraci. Proč se čísla mezi nástroji liší i při dobrém nastavení, rozebírám v článku <a href="https://www.zdenekmatuska.cz/proc-se-lisi-cisla/">proč Meta, Google Ads a GA4 ukazují jiná čísla</a>. Tady se zaměřím na to, aby GA4 měřilo správně samo o sobě.</p>
+
+    <h2 id="co-je-ga4">Co je GA4 a čím se liší od Universal Analytics</h2>
+    <p>Starší Universal Analytics (UA) přestal zpracovávat data 1. července 2023 a od 1. července 2024 Google vypnul i přístup do jeho rozhraní a API. Pokud máte v hlavě staré přehledy s mírou okamžitého opuštění a cíli, v GA4 je hledáte marně.</p>
+    <p>Hlavní rozdíl je v datovém modelu. UA rozlišoval typy přístupů: zobrazení stránky, událost, e-commerce transakci. V GA4 je každý přístup událost a mezi typy se nerozlišuje. Zobrazení stránky je událost page_view, začátek návštěvy session_start, nákup purchase. Události v GA4 taky nemají strukturu kategorie, akce a štítek. Staré nastavení proto nepřenášejte jedna k jedné, měření se vyplatí promyslet znovu.</p>
+    <p>Pro e-shop to má dva praktické důsledky:</p>
+    <ul>
+      <li><strong>E-commerce je sada událostí</strong> (view_item, add_to_cart, begin_checkout, purchase a další). Každá nese produkty v poli items. Když událost nepošlete, GA4 o kroku nákupu neví.</li>
+      <li><strong>Cíle nahradily klíčové události.</strong> Kterákoli událost se dá označit jako klíčová. Pro e-shop je to především purchase.</li>
+    </ul>
+
+    <h2 id="zalozeni-sluzby">Založení účtu a služby</h2>
+    <p>Účet GA4 (obvykle firma) obsahuje služby (property) a služba obsahuje datové streamy. Pro jeden e-shop stačí jeden účet a jedna služba. Pokud máte CZ a SK verzi na stejné platformě, většinou je praktičtější jedna služba s jedním streamem a rozlišení podle hostname nebo jazyka.</p>
+    <ol class="om-steps">
+      <li><span class="om-steps-t">Krok 1</span><strong>Účet na firemní Google účet.</strong> Ne na osobní Gmail agentury nebo freelancera. Data mají patřit e-shopu a dodavatelům přidáte přístup.</li>
+      <li><span class="om-steps-t">Krok 2</span><strong>Vytvoření služby.</strong> V Administraci zvolte Vytvořit, potom Služba. Vyplňte název, časové pásmo a měnu. Pro český e-shop časové pásmo Praha a měnu CZK, aby denní přehledy seděly s objednávkami v administraci. Při pásmu s letním časem GA4 posun hodin řeší samo.</li>
+      <li><span class="om-steps-t">Krok 3</span><strong>Obor a cíle.</strong> Vyberte kategorii, velikost firmy a k čemu chcete Analytics používat. Podle toho GA4 nabídne výchozí sadu přehledů. Pro e-shop volte cíle kolem prodeje.</li>
+      <li><span class="om-steps-t">Krok 4</span><strong>Přístupy.</strong> Lidem, kteří nastavují měření, dejte roli Editor. Kdo jen čte přehledy, stačí mu Čtenář. K propojení s Google Ads i Search Console budete roli Editor (nebo vyšší) potřebovat.</li>
+    </ol>
+
+    <h2 id="datovy-stream">Datový stream</h2>
+    <p>Datový stream je zdroj dat pro službu. U e-shopu je to webový stream: v Administraci otevřete Sběr a úprava dat, Datové streamy, Přidat stream, Web. Zadáte adresu e-shopu a název streamu.</p>
+    <p>Při vytváření se GA4 zeptá na rozšířené měření. Google ho doporučuje zapnout. Automaticky sbírá zobrazení stránek a další události bez programování a jednotlivé typy můžete později vypnout. Nákupy ani košík ale rozšířené měření neřeší, to je práce pro e-commerce události níže.</p>
+    <p>V detailu streamu najdete ID měření. Začíná na „G-“ a budete ho potřebovat při instalaci přes GTM i při nativním napojení platformy.</p>
+
+    <h2 id="instalace">Instalace: Google Tag Manager, nebo napojení platformy</h2>
+    <p>GA4 na e-shop nainstalujete buď nativním napojením platformy, nebo přes Google Tag Manager. Obě cesty fungují, problém nastane, když se zkombinují.</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th></th><th>Nativní napojení e-shopu</th><th>Google Tag Manager</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Rychlost nasazení</strong></td><td>Vložíte ID měření do administrace</td><td>Hodiny až dny podle toho, jakou datovou vrstvu e-shop posílá</td></tr>
+          <tr><td><strong>Kontrola nad daty</strong></td><td>Posílá to, co naprogramoval dodavatel platformy</td><td>Rozhodujete vy: které události, s DPH, nebo bez, jaké ID produktu</td></tr>
+          <tr><td><strong>Další nástroje</strong></td><td>Každý nástroj zvlášť</td><td>GA4, Google Ads, Meta, Clarity a další z jednoho místa</td></tr>
+          <tr><td><strong>Souhlasy (cookies)</strong></td><td>Řeší platforma, pokud to umí</td><td>Nastavíte Consent Mode v kontejneru</td></tr>
+          <tr><td><strong>Riziko</strong></td><td>Nevíte přesně, co se posílá</td><td>Chyba v kontejneru může rozbít měření všeho</td></tr>
+          <tr><td><strong>Hodí se</strong></td><td>Malý e-shop, jen GA4, bez reklam</td><td>E-shop, který platí reklamu a potřebuje přesná data</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Upgates a Shoptet</h3>
+    <p>Obě platformy umožňují vložit měřicí kódy v administraci bez zásahu do šablony a obě nabízejí vlastní napojení na služby Googlu. Názvy polí, rozsah odesílaných událostí a to, jestli platforma posílá hodnoty s DPH, nebo bez, se ale mění s verzemi a doplňky. Proto vám tu nedám návod klik po kliku, který by za půl roku neplatil. Postupujte takto:</p>
+    <ol class="om-steps">
+      <li><span class="om-steps-t">Krok 1</span><strong>Zjistěte, co e-shop už posílá.</strong> Otevřete web v režimu náhledu GTM nebo v Tag Assistantu a projděte nákup. Podívejte se, jestli se v datové vrstvě objevují události view_item, add_to_cart a purchase a jaké hodnoty nesou.</li>
+      <li><span class="om-steps-t">Krok 2</span><strong>Vyberte jednu cestu.</strong> Buď nativní napojení GA4, nebo GTM. Ne obojí zároveň pro stejné ID měření.</li>
+      <li><span class="om-steps-t">Krok 3</span><strong>Ověřte aktuální nápovědu platformy.</strong> Hlavně co přesně posílá v hodnotě value a jestli používá stejné číslo objednávky jako administrace.</li>
+      <li><span class="om-steps-t">Krok 4</span><strong>Ověřte to v DebugView.</strong> Návod je níže. Teprve to, co vidíte v DebugView, platí.</li>
+    </ol>
+    <p>Google k instalaci výslovně píše, že na jednu stránku nemáte dávat víc než jednu značku Google. Častá chyba e-shopů je přesně tohle: GA4 zapnuté v administraci platformy a k tomu ještě v GTM. Výsledek jsou dvojité zobrazení stránek i dvojité nákupy.</p>
+
+    <h3>Instalace přes GTM</h3>
+    <p>V GTM vytvoříte značku Google (Google tag) s ID měření G-… a spouštěčem na všech stránkách. Na e-commerce pak podle dokumentace Googlu stačí jedna značka typu Google Analytics: GA4 Event:</p>
+    <ol class="om-steps">
+      <li><span class="om-steps-t">Krok 1</span><strong>Nová značka GA4 Event.</strong> Do pole Event Name dejte vestavěnou proměnnou {{Event}}. Značka pak převezme název události z datové vrstvy.</li>
+      <li><span class="om-steps-t">Krok 2</span><strong>E-commerce data.</strong> V More Settings, Ecommerce zaškrtněte Send Ecommerce data a jako Data Source zvolte Data Layer.</li>
+      <li><span class="om-steps-t">Krok 3</span><strong>Spouštěč.</strong> Vlastní událost (Custom Event), která reaguje na názvy view_item, add_to_cart, begin_checkout a purchase. Můžete použít regulární výraz, například <code>^(view_item|add_to_cart|begin_checkout|purchase)$</code>.</li>
+      <li><span class="om-steps-t">Krok 4</span><strong>Náhled a publikace.</strong> Otestujte v režimu náhledu s Tag Assistantem, zkontrolujte v DebugView a teprve potom kontejner publikujte.</li>
+    </ol>
+
+    <h2 id="ecommerce-udalosti">E-commerce události: co a kdy posílat</h2>
+    <p>Google doporučuje pro e-shop tyto události. Nemusíte mít všechny hned, ale čtyři hlavní by chybět neměly.</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th>Událost</th><th>Kdy se posílá</th><th>Povinné parametry</th><th>Priorita</th></tr></thead>
+        <tbody>
+          <tr><td><strong>view_item</strong></td><td>Zobrazení detailu produktu</td><td>currency a value (pokud posíláte hodnotu), items</td><td>Hlavní</td></tr>
+          <tr><td><strong>add_to_cart</strong></td><td>Přidání do košíku</td><td>currency a value, items</td><td>Hlavní</td></tr>
+          <tr><td><strong>begin_checkout</strong></td><td>Vstup do pokladny</td><td>currency a value, items, volitelně coupon</td><td>Hlavní</td></tr>
+          <tr><td><strong>purchase</strong></td><td>Dokončená objednávka (děkovací stránka)</td><td>transaction_id, items, currency a value</td><td>Hlavní</td></tr>
+          <tr><td>view_item_list, select_item</td><td>Výpis kategorie, klik na produkt ve výpisu</td><td>items</td><td>Doplňková</td></tr>
+          <tr><td>view_cart, remove_from_cart</td><td>Zobrazení košíku, odebrání produktu</td><td>currency a value, items</td><td>Doplňková</td></tr>
+          <tr><td>add_shipping_info, add_payment_info</td><td>Volba dopravy a platby v pokladně</td><td>currency a value, items</td><td>Doplňková</td></tr>
+          <tr><td>refund</td><td>Vrácení objednávky</td><td>transaction_id</td><td>Doplňková</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Pole items</h3>
+    <p>Každý produkt v poli items potřebuje podle Googlu aspoň item_id, nebo item_name, doporučeně obojí. Dál se vyplatí posílat price, quantity (bez ní GA4 počítá s 1 kusem), item_brand, item_category a item_variant. Pole items může mít až 200 položek.</p>
+    <p>U item_id si zvolte jedno pravidlo a držte se ho ve všech nástrojích. Pokud produktový feed pro Google Merchant Center používá kód varianty, posílejte do GA4 stejný kód. Jinak se vám data o produktech mezi GA4, Google Ads a feedem nespárují.</p>
+
+    <h3>Nákup: hodnota, měna, číslo objednávky</h3>
+    <p>U purchase jsou podle referenční dokumentace Googlu povinné transaction_id a items. Parametry value a currency jsou povinné podmíněně: když pošlete value, musíte poslat i currency, jinak se metriky tržeb nespočítají správně. Hodnota value má být součet cena × množství za všechny položky a Google výslovně píše, že do ní nemáte započítat dopravu ani daň. Ty patří do samostatných parametrů shipping a tax.</p>
+    <p>Takhle vypadá nákup v datové vrstvě pro GTM. Objednávka: dva kusy produktu za 500 Kč a jeden za 300 Kč, ceny bez DPH, doprava 99 Kč bez DPH, DPH 21 %.</p>
+<pre><code>dataLayer.push({ ecommerce: null });
+dataLayer.push({
+  event: "purchase",
+  ecommerce: {
+    transaction_id: "2026001234",
+    value: 1300,
+    tax: 273,
+    shipping: 99,
+    currency: "CZK",
+    coupon: "LETO10",
+    items: [
+      { item_id: "SKU-101", item_name: "Produkt A", price: 500, quantity: 2 },
+      { item_id: "SKU-205", item_name: "Produkt B", price: 300, quantity: 1 }
+    ]
+  }
+});</code></pre>
+    <p>Výpočet: value = 2 × 500 + 1 × 300 = 1 300 Kč. DPH 21 % z 1 300 Kč je 273 Kč. Doprava jde zvlášť. Řádek s <code>ecommerce: null</code> vyčistí předchozí e-commerce objekt. Google ho ve všech příkladech pro GTM uvádí před každou e-commerce událostí, aby se data z dřívější události (třeba view_item) nepřimíchala do nákupu.</p>
+
+    <h3>S DPH, nebo bez DPH</h3>
+    <p>GA4 samo DPH neřeší. Spočítá to, co mu pošlete. Z dokumentace plyne, že value má být bez daně a bez dopravy, a dává to smysl i z praktického důvodu. Tržby bez DPH potřebujete pro výpočet <a href="https://www.zdenekmatuska.cz/roas-pno/">ROAS a PNO</a> a pro srovnání s náklady na reklamu, které jsou taky bez DPH. Pokud platforma posílá ceny s DPH a nejde to změnit, zapište si to. Jinak vám GA4 bude ukazovat tržby o 21 % vyšší, než kolik e-shop skutečně utrží.</p>
+    <p>Hlavní je, aby value byla stejně spočítaná ve všech událostech i ve všech nástrojích. Když GA4 dostává tržby bez DPH a Google Ads nebo Meta s DPH, srovnání ROAS mezi nimi nedává smysl.</p>
+
+    <h2 id="klicove-udalosti">Klíčové události (dříve konverze)</h2>
+    <p>Klíčové události jsou podle Googlu akce důležité pro úspěch firmy. Dřív se v Analytics jmenovaly konverze. Slovo konverze teď Google používá pro akce, podle kterých se měří reklamní kampaně, tedy hlavně v Google Ads.</p>
+    <p>V praxi:</p>
+    <ul>
+      <li><strong>purchase označte jako klíčovou událost.</strong> V Administraci, Události (nebo Klíčové události) ji najdete po prvním odeslání.</li>
+      <li><strong>Nepřidávejte jich moc.</strong> Když je klíčovou událostí i add_to_cart, scroll a klik na telefon, přehled akvizice vám smíchá nákupy s drobnostmi. U e-shopu stačí purchase, případně registrace k newsletteru, pokud na ní stavíte <a href="https://www.zdenekmatuska.cz/email-marketing/">e-mail marketing</a>.</li>
+      <li><strong>Pro Google Ads z ní vytvořte konverzi.</strong> Google umožňuje vytvořit konverzi Google Ads přímo z klíčové události GA4. Zda ji použít jako hlavní pro nabídky, nebo jen pro reportování vedle značky Google Ads, rozhodněte podle toho, jak máte nastavené kampaně.</li>
+    </ul>
+
+    <h2 id="consent-mode">Consent Mode v2: základ, který musí sedět</h2>
+    <p>Consent Mode předává Googlu informaci, jestli návštěvník souhlasil s cookies. Verze 2 má čtyři typy souhlasu:</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th>Parametr</th><th>Co povoluje</th></tr></thead>
+        <tbody>
+          <tr><td><strong>analytics_storage</strong></td><td>Ukládání analytických cookies</td></tr>
+          <tr><td><strong>ad_storage</strong></td><td>Ukládání reklamních cookies</td></tr>
+          <tr><td><strong>ad_user_data</strong></td><td>Posílání údajů o uživateli Googlu pro reklamní účely</td></tr>
+          <tr><td><strong>ad_personalization</strong></td><td>Personalizovanou reklamu (remarketing)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Google podle svých zásad pro souhlas uživatelů z EU vyžaduje, abyste u návštěvníků z EHP sbírali souhlas a předávali ho Googlu, pokud chcete dál používat měření a remarketing. To platí i pro data z GA4, která používáte v Google Ads. Analytics pro souhlas s měřením reklam čeká parametr ad_user_data a pro personalizaci ad_personalization.</p>
+    <h3>Základní, nebo pokročilý režim</h3>
+    <ul>
+      <li><strong>Základní režim:</strong> značky Googlu se nenačtou, dokud návštěvník nereaguje na cookie lištu. Bez souhlasu GA4 nesbírá nic.</li>
+      <li><strong>Pokročilý režim:</strong> značky se načtou hned, ale bez souhlasu posílají jen měření bez cookies. Google z nich modeluje chybějící data a používá k tomu model konkrétního inzerenta. U základního režimu jen obecný model.</li>
+    </ul>
+    <p>Modelování se zapne, až služba nasbírá dost dat. Google uvádí, že jde o práh kvůli ochraně soukromí. Malý e-shop tak nemusí modelovaná data vidět vůbec.</p>
+    <p>Který režim zvolit, je i právní otázka, kterou má e-shop vyřešit se svým právníkem a poskytovatelem cookie lišty. Za získání souhlasu odpovídáte podle Googlu vy, ne on.</p>
+    <h3>Jak to zkontrolovat</h3>
+    <p>V Administraci GA4 otevřete Sběr a úprava dat, Nastavení souhlasu a vyberte datový stream. Uvidíte, které signály souhlasu služba dostává. Po opravě nějakou dobu trvá, než upozornění zmizí. Pozor taky na DebugView: když návštěvník nedal souhlas, události se tam v debug režimu nezobrazí. Při testování proto souhlas na liště povolte.</p>
+
+    <h2 id="uchovani-dat">Uchovávání dat: nastavte 14 měsíců</h2>
+    <p>V Administraci, Sběr a úprava dat, Uchovávání dat si u standardní (bezplatné) služby vyberete 2, nebo 14 měsíců. Delší lhůty má jen placená verze 360.</p>
+    <p>Nastavení se netýká standardních přehledů, ty vidíte i za starší období. Týká se ale explorací a trychtýřových přehledů. Se dvěma měsíci si v exploraci nesrovnáte Vánoce s loňskými. Nastavte proto 14 měsíců hned po založení. Změna se projeví po 24 hodinách. Prodloužení platí i pro data, která ještě nebyla smazaná, starší už nevrátíte.</p>
+
+    <h2 id="propojeni">Propojení s Google Ads a Search Console</h2>
+    <h3>Google Ads</h3>
+    <p>V Administraci, Propojení služeb, Google Ads zvolte Propojit a vyberte účet. V GA4 potřebujete roli editor nebo administrátor a v Google Ads administrátorský přístup. Při propojení můžete zapnout automatické označování, které přidá do adresy parametr gclid.</p>
+    <p>Co propojení přinese:</p>
+    <ul>
+      <li>Import klíčových událostí do Google Ads jako konverzí.</li>
+      <li>Publika z GA4 pro remarketing. Vyžaduje zapnuté Google signály nebo sběr dat poskytnutých uživateli.</li>
+      <li>Náklady a kliky z Google Ads v přehledech GA4. Neobjeví se hned po propojení, ale s odstupem.</li>
+    </ul>
+    <p>Pokud reklamu na Googlu teprve plánujete, souvislosti s kampaněmi najdete v průvodci <a href="https://www.zdenekmatuska.cz/ppc-reklama/">PPC reklamou pro e-shop</a>.</p>
+    <h3>Search Console</h3>
+    <p>V Administraci, Propojení služeb, Odkazy na Search Console. Potřebujete roli Editor ve službě GA4 a zároveň musíte být ověřený vlastník služby v Search Console. Jeden webový stream jde propojit jen s jednou službou Search Console a naopak. Propojení nejde upravit, jen smazat a založit znovu.</p>
+    <p>Získáte přehledy dotazů a vstupních stránek z organického vyhledávání s metrikami ze Search Console i GA4. Sada přehledů Search Console je ale ve výchozím stavu nepublikovaná. Publikujte ji v Knihovně v levém menu.</p>
+
+    <h2 id="kontrola-debugview">Kontrola v DebugView a v přehledu V reálném čase</h2>
+    <p>Testovací nákup ověřený v DebugView je jediný spolehlivý důkaz, že GA4 měří nákupy správně. Postup:</p>
+    <ol class="om-steps">
+      <li><span class="om-steps-t">Krok 1</span><strong>Zapněte debug režim.</strong> Nejjednodušší je režim náhledu v GTM nebo Tag Assistant (tagassistant.google.com). Tag Assistant přidá do adresy parametr, který debug režim zapne jen ve vašem prohlížeči. Na cookie liště dejte souhlas.</li>
+      <li><span class="om-steps-t">Krok 2</span><strong>Projděte celý nákup.</strong> Detail produktu, přidání do košíku, pokladna, dokončení objednávky. Použijte levnou položku nebo platbu převodem, kterou pak v administraci stornujete.</li>
+      <li><span class="om-steps-t">Krok 3</span><strong>Otevřete DebugView.</strong> V GA4 Administrace, Zobrazení dat, DebugView. Vlevo nahoře vyberte své zařízení. Sloupec s minutami ukazuje posledních 30 minut, sloupec se sekundami události za poslední minutu.</li>
+      <li><span class="om-steps-t">Krok 4</span><strong>Klikněte na purchase.</strong> Zkontrolujte transaction_id (musí být stejné jako číslo objednávky v administraci), value, currency CZK, tax, shipping a položky v items.</li>
+      <li><span class="om-steps-t">Krok 5</span><strong>Obnovte děkovací stránku.</strong> Pokud se purchase objeví znovu, máte problém s duplicitou. Víc v kapitole o chybách.</li>
+      <li><span class="om-steps-t">Krok 6</span><strong>Zkontrolujte přehled V reálném čase.</strong> Ukazuje aktuální aktivitu, včetně karty Klíčové události. Tady ověříte, že nákup došel i mimo debug režim.</li>
+    </ol>
+    <p>Debug režim vypnete tak, že parametr debug_mode úplně odeberete. Nastavení na false ho podle Googlu nevypne. Vývojářský provoz si taky odfiltrujte, jinak vám testovací nákupy zůstanou v přehledech.</p>
+    <p>Po testu porovnejte GA4 s administrací e-shopu za celý týden. Úplná shoda nebude: část lidí odmítne cookies, část má blokátory reklam. Rozdíl by ale měl být stabilní a vysvětlitelný. Pokud GA4 ukazuje víc nákupů než e-shop, skoro vždy jde o duplicitu.</p>
+
+    <h2 id="prehledy">Přehledy, které má e-shop sledovat</h2>
+    <p>Majiteli menšího e-shopu stačí z desítek přehledů GA4 těchto šest:</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th>Přehled</th><th>Kde ho najdete</th><th>Na co se ptát</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Akvizice návštěvnosti</strong></td><td>Přehledy, Akvizice</td><td>Které kanály přivádějí lidi, kteří nakupují? Sledujte nákupy a tržby, ne jen návštěvy.</td></tr>
+          <tr><td><strong>Nákupy elektronického obchodu</strong></td><td>Přehledy, Zpeněžení</td><td>Které produkty se prohlížejí, přidávají do košíku a kupují. Tržby za položku jsou cena × množství bez daně a dopravy.</td></tr>
+          <tr><td><strong>Cesta k nákupu</strong></td><td>Přehledy, Zpeněžení</td><td>V kterém kroku lidé odpadají: detail, košík, pokladna, nákup.</td></tr>
+          <tr><td><strong>Cesta k pokladně</strong></td><td>Přehledy, Zpeněžení</td><td>Kde se ztrácejí v pokladně (doprava, platba). Potřebuje add_shipping_info a add_payment_info.</td></tr>
+          <tr><td><strong>Vstupní stránky</strong></td><td>Přehledy, Zapojení</td><td>Na které stránky lidé přicházejí a které z nich prodávají.</td></tr>
+          <tr><td><strong>Search Console</strong></td><td>Knihovna (po publikování)</td><td>Na jaké dotazy vás lidé najdou v Googlu a jestli z nich nakupují.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Když vidíte v cestě k nákupu, že hodně lidí přidá zboží do košíku a pokladnu nedokončí, souvisí to s tím, jak e-shop pracuje s <a href="https://www.zdenekmatuska.cz/opusteny-kosik/">opuštěným košíkem</a>. U Zenka je opuštěno zhruba 62 % košíků a většina lidí odchází, aniž by zanechala kontakt. Na tom je vidět, proč nestačí sledovat jen nákupy.</p>
+    <p>U tržeb z reklam pamatujte, že GA4 připisuje nákup podle svého atribučního modelu. Meta i Google Ads si nákupy připisují po svém, proto tržby v GA4 podle zdroje nikdy nebudou odpovídat tomu, co hlásí reklamní systémy. Pro Metu je přesnější měřit přes Pixel a Conversions API, viz <a href="https://www.zdenekmatuska.cz/meta-pixel-conversions-api/">Meta Pixel a Conversions API v praxi</a>.</p>
+
+    <h2 id="caste-chyby">Nejčastější chyby u e-shopů</h2>
+    <h3>Duplicitní nákupy</h3>
+    <p>Purchase se odešle dvakrát. Typické příčiny: GA4 vložené zároveň přes platformu i přes GTM, dvě značky GA4 v kontejneru, nebo purchase navázaný na zobrazení děkovací stránky, kterou zákazník obnoví nebo se na ni vrátí z e-mailu.</p>
+    <p>Google uvádí, že GA4 odstraní duplicitu, když dorazí dva nákupy se stejným transaction_id od stejného uživatele. To je pojistka, ne řešení. Nespoléhejte na ni a zajistěte, aby se purchase pro jednu objednávku odeslal jen jednou.</p>
+    <h3>Chybějící nebo prázdné transaction_id</h3>
+    <p>Bez transaction_id nejde nákup spárovat s objednávkou ani odstranit duplicitu. Horší je prázdná hodnota: Google upozorňuje, že všechny nákupy s transaction_id="" se považují za duplicitní. Stejně škodí, když platforma pošle stejné ID pro různé objednávky. GA4 pak nákupy podhodnotí.</p>
+    <h3>DPH, doprava a měna v hodnotě</h3>
+    <p>Value s DPH a dopravou nafoukne tržby o 21 % a ještě o dopravu, takže ROAS vypadá lépe, než je. Value bez currency GA4 nespočítá správně. Pokud prodáváte v CZK i EUR, posílejte vždy skutečnou měnu objednávky.</p>
+    <h3>Jiné ID produktů než ve feedu</h3>
+    <p>V GA4 kód varianty, v Merchant Center ID produktu, v Metě něco třetího. Dynamický remarketing ani produktové přehledy pak nespárujete.</p>
+    <h3>Testovací nákupy v datech</h3>
+    <p>Testy během nastavování zůstanou v přehledech. Odfiltrujte vývojářský provoz a testovací objednávky si zapište, ať víte, které dny jsou ovlivněné.</p>
+
+    <h2 id="kontrolni-seznam">Kontrolní seznam GA4 pro e-shop</h2>
+    <ul>
+      <li>Účet GA4 je na firemním Google účtu, dodavatelé mají jen přístup.</li>
+      <li>Služba má časové pásmo Praha a měnu CZK.</li>
+      <li>Je jeden webový stream s rozšířeným měřením.</li>
+      <li>GA4 se na webu načítá jen jednou (platforma, nebo GTM, ne obojí).</li>
+      <li>E-shop posílá view_item, add_to_cart, begin_checkout a purchase.</li>
+      <li>Každá událost má currency, value a items s item_id nebo item_name.</li>
+      <li>Purchase má transaction_id shodné s číslem objednávky v administraci.</li>
+      <li>Value je bez DPH a bez dopravy, tax a shipping jdou zvlášť.</li>
+      <li>Před každou e-commerce událostí v GTM je <code>ecommerce: null</code>.</li>
+      <li>Purchase je označený jako klíčová událost.</li>
+      <li>Consent Mode v2 posílá všechny čtyři signály a Nastavení souhlasu v GA4 je hlásí.</li>
+      <li>Uchovávání dat je nastavené na 14 měsíců.</li>
+      <li>GA4 je propojené s Google Ads a Search Console, přehledy Search Console jsou publikované.</li>
+      <li>Testovací nákup prošel v DebugView a po obnovení děkovací stránky se neodeslal podruhé.</li>
+      <li>Jednou měsíčně porovnáváte počet nákupů v GA4 s administrací.</li>
+    </ul>
+
+    <h2 id="caste-otazky">Časté otázky</h2>
+    <p><strong>Je GA4 zdarma?</strong> Standardní verze ano. Placená je Google Analytics 360, která má například delší uchovávání dat (26, 38 nebo 50 měsíců).</p>
+    <p><strong>Musím pro GA4 používat Google Tag Manager?</strong> Ne. Stačí nativní napojení platformy. GTM se vyplatí, když měříte víc nástrojů nebo potřebujete mít kontrolu nad tím, co přesně se posílá.</p>
+    <p><strong>Za jak dlouho uvidím první data?</strong> V DebugView a v přehledu V reálném čase hned po testovací návštěvě. Zpracované standardní přehledy se plní později, proto nastavení testujte v DebugView.</p>
+    <p><strong>Proč GA4 ukazuje méně nákupů než e-shop?</strong> Část návštěvníků odmítne cookies nebo blokuje měření. Pokud rozdíl náhle vzroste, zkontrolujte, jestli se purchase odesílá i u plateb přes platební bránu, kde se zákazník vrací na web.</p>
+    <p><strong>Proč GA4 ukazuje víc nákupů než e-shop?</strong> Skoro vždy duplicita: dvojí instalace, nebo purchase při každém zobrazení děkovací stránky. Zkontrolujte transaction_id v DebugView.</p>
+    <p><strong>Mám tržby v GA4 posílat s DPH, nebo bez?</strong> Bez. Google doporučuje value bez daně a dopravy a tržby bez DPH potřebujete i pro výpočet návratnosti reklamy.</p>
+    <p><strong>Co jsou klíčové události?</strong> Nový název pro to, čemu GA4 dřív říkalo konverze. U e-shopu je to hlavně purchase.</p>
+
+    <h2 id="shrnuti">Shrnutí</h2>
+    <p>GA4 pro e-shop stojí na jedné správně odeslané události purchase: s číslem objednávky, hodnotou bez DPH a dopravy, měnou a produkty. K ní view_item, add_to_cart a begin_checkout, abyste viděli, kde lidé odpadají. Instalujte GA4 jen jednou, nastavte Consent Mode v2 a uchovávání dat na 14 měsíců, propojte Google Ads a Search Console a každou změnu ověřte testovacím nákupem v DebugView. Pokud chcete, aby měření, reklamy a e-maily nastavil a hlídal jeden člověk, podívejte se na <a href="https://www.zdenekmatuska.cz/online-marketing-breclav/" class="om-text-link">online marketing na míru</a>, nebo mi rovnou <a href="https://www.zdenekmatuska.cz/kontakt/" class="om-text-link">napište</a>.</p>
+
+    <div class="c276">
+      <h3 class="c277">Zdroje</h3>
+      <ul>
+        <li><a href="https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?client_type=gtm" rel="noopener">Google for Developers: Measure ecommerce (GA4, Tag Manager)</a></li>
+        <li><a href="https://developers.google.com/analytics/devguides/collection/ga4/reference/events" rel="noopener">Google for Developers: GA4 recommended events reference</a></li>
+        <li><a href="https://support.google.com/analytics/answer/11583528" rel="noopener">Google Analytics Help: Universal Analytics sunset</a></li>
+        <li><a href="https://support.google.com/analytics/answer/12313109" rel="noopener">Google Analytics Help: Minimize duplicate key events with transaction IDs</a></li>
+        <li><a href="https://support.google.com/analytics/answer/7667196" rel="noopener">Google Analytics Help: Data retention</a></li>
+        <li><a href="https://developers.google.com/tag-platform/security/concepts/consent-mode" rel="noopener">Google for Developers: Consent mode overview</a></li>
+        <li><a href="https://support.google.com/tagmanager/answer/13695607" rel="noopener">Google Tag Manager Help: Updates to consent mode for traffic in the EEA</a></li>
+        <li><a href="https://support.google.com/analytics/answer/7201382" rel="noopener">Google Analytics Help: Monitor events in DebugView</a></li>
+        <li>Vlastní praxe z nastavování měření e-shopů a vlastního e-shopu Zenko.cz</li>
+      </ul>
+    </div>
+    <div class="c278">
+      <img loading="lazy" decoding="async" src="/images/zdenek.webp" width="650" height="650" alt="Zdeněk Matuška" class="c279">
+      <div class="c280">
+        <div class="c179">O autorovi</div>
+        <div class="c281">Zdeněk Matuška</div>
+        <p class="c282">Marketingový stratég z Břeclavi a externí CMO pro e-shopy. Nastavuje měření v GA4 a Google Tag Manageru na Upgates, Shoptetu i WooCommerce, spravuje Meta reklamy pro e-shopy a provozuje vlastní e-shop Zenko.cz.</p>
+        <div class="c283">
+          <a href="https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/" rel="noopener">LinkedIn ↗</a>
+          <a href="mailto:jsem@zdenekmatuska.cz">jsem@zdenekmatuska.cz</a>
+          <a href="tel:+420737462274">+420 737 462 274</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="c70">
+    <h2 class="c204">Mohlo by vás zajímat</h2>
+    <div class="c205">
+      <a href="https://www.zdenekmatuska.cz/online-marketing-breclav/" class="c206">
+        <div class="c94">Služba</div>
+        <div class="c207">Online marketing Břeclav: správa marketingu</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+      <a href="https://www.zdenekmatuska.cz/proc-se-lisi-cisla/" class="c206">
+        <div class="c94">Článek</div>
+        <div class="c207">Proč Meta, Google Ads a GA4 ukazují jiná čísla</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+      <a href="https://www.zdenekmatuska.cz/meta-pixel-conversions-api/" class="c206">
+        <div class="c94">Článek</div>
+        <div class="c207">Meta Pixel a Conversions API v praxi</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="c221">
+    <div class="c97">
+      <h2 class="c223">Nesedí vám nákupy v GA4 s objednávkami v e-shopu?</h2>
+      <p class="c284">Pošlete mi, na jaké platformě e-shop běží a jak dnes měříte. Projdu nastavení GA4 a GTM a řeknu vám, kde se nákupy ztrácejí nebo počítají dvakrát.</p>
+      <a href="https://www.zdenekmatuska.cz/kontakt/" class="c100">Napsat Zdeňkovi</a>
+    </div>
+  </section>
+
+  </main>
+  <footer class="c103">
+    <div class="c61">
+      <div class="c104">
+        <div class="c105">
+          <img loading="lazy" decoding="async" src="/images/logo-matuska.svg" width="258" height="52" alt="Zdeněk Matuška" class="c106">
+          <p class="c107">Marketingová strategie, affiliate a weby, které vydělávají.</p>
+        </div>
+        <div>
+          <h2 class="c108">Služby</h2>
+          <div class="c109">
+            <a href="https://www.zdenekmatuska.cz/affiliate-manazer/" class="c102">Affiliate manažer</a>
+            <a href="https://www.zdenekmatuska.cz/#sluzby" class="c102">Kompletní správa marketingu</a>
+            <a href="https://www.zdenekmatuska.cz/sprava-reklam-na-facebooku/" class="c102">Správa reklam na Facebooku</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-breclav/" class="c102">Tvorba webů</a>
+            <a href="https://www.zdenekmatuska.cz/#sluzby" class="c102">Audit marketingu a webu</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="c108">Blog a lokální služby</h2>
+          <div class="c109">
+            <a href="https://www.zdenekmatuska.cz/blog/" class="c102">Nejnovější články</a>
+            <a href="https://www.zdenekmatuska.cz/online-marketing-breclav/" class="c102">Online marketing Břeclav</a>
+            <a href="https://www.zdenekmatuska.cz/online-marketing-hodonin/" class="c102">Online marketing Hodonín</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-breclav/" class="c102">Tvorba webových stránek Břeclav</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-hodonin/" class="c102">Tvorba webových stránek Hodonín</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="c108">Kontakt</h2>
+          <div class="c109">
+            <a href="mailto:jsem@zdenekmatuska.cz" class="c102">jsem@zdenekmatuska.cz</a>
+            <a href="tel:+420737462274" class="c102">+420 737 462 274</a>
+            <a href="https://www.zdenekmatuska.cz/kontakt/" class="c102">Kontakt</a>
+            <a href="https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/" rel="noopener" class="c102">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="c110">© 2026 Zdeněk Matuška</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

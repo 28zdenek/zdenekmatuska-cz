@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Výpočet marže: vzorec, kalkulačka a rozdíl oproti přirážce</title>
+<meta name="description" content="Marže = (prodejní cena − nákupní cena) ÷ prodejní cena, vždy bez DPH. Vzorce, převod na přirážku, kalkulačka a výpočet, kolik smíte dát do reklamy.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.zdenekmatuska.cz/vypocet-marze/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Zdeněk Matuška">
+<meta property="og:title" content="Výpočet marže: vzorec, kalkulačka a rozdíl oproti přirážce">
+<meta property="og:description" content="Marže = (prodejní cena − nákupní cena) ÷ prodejní cena, vždy bez DPH. Vzorce, převod na přirážku, kalkulačka a výpočet, kolik smíte dát do reklamy.">
+<meta property="og:url" content="https://www.zdenekmatuska.cz/vypocet-marze/">
+<meta property="og:image" content="https://www.zdenekmatuska.cz/images/vypocet-marze.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.zdenekmatuska.cz/images/vypocet-marze.jpg">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-700-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=20261210a">
+<script src="/script.js" defer></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Výpočet marže: vzorec, kalkulačka a rozdíl mezi marží a přirážkou", "description": "Marže = (prodejní cena − nákupní cena) ÷ prodejní cena, vždy bez DPH. Vzorce, převod na přirážku, kalkulačka a výpočet, kolik smíte dát do reklamy.", "image": "https://www.zdenekmatuska.cz/images/vypocet-marze.jpg", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "cs-CZ", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.zdenekmatuska.cz/vypocet-marze/"}, "author": {"@id": "https://www.zdenekmatuska.cz/#zdenek"}, "publisher": {"@id": "https://www.zdenekmatuska.cz/#zdenek"}}, {"@type": "Person", "@id": "https://www.zdenekmatuska.cz/#zdenek", "name": "Zdeněk Matuška", "jobTitle": "Marketingový stratég a affiliate manažer", "url": "https://www.zdenekmatuska.cz/", "email": "jsem@zdenekmatuska.cz", "telephone": "+420737462274", "image": "https://www.zdenekmatuska.cz/images/zdenek.webp", "knowsAbout": ["affiliate marketing", "výkonnostní marketing", "e-mail marketing", "Meta Ads"], "sameAs": ["https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domů", "item": "https://www.zdenekmatuska.cz/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.zdenekmatuska.cz/blog/"}, {"@type": "ListItem", "position": 3, "name": "Výpočet marže: vzorec, kalkulačka a rozdíl mezi marží a přirážkou", "item": "https://www.zdenekmatuska.cz/vypocet-marze/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jak vypočítat marži v procentech?", "acceptedAnswer": {"@type": "Answer", "text": "Od prodejní ceny bez DPH odečtěte nákupní cenu bez DPH, výsledek vydělte prodejní cenou a vynásobte stem. Při nákupu za 400 Kč a prodeji za 600 Kč je marže 33,3 %."}}, {"@type": "Question", "name": "Jaký je rozdíl mezi marží a přirážkou?", "acceptedAnswer": {"@type": "Answer", "text": "Marže je zisk jako podíl z prodejní ceny, přirážka jako podíl z nákupní ceny. Přirážka 50 % odpovídá marži 33,3 %, přirážka 100 % marži 50 %."}}, {"@type": "Question", "name": "Počítá se marže s DPH, nebo bez?", "acceptedAnswer": {"@type": "Answer", "text": "Bez DPH. DPH plátce odvádí státu, takže do marže nepatří. Neplátce ale započítá DPH z nákupu do nákupní ceny."}}, {"@type": "Question", "name": "Jak z marže spočítat prodejní cenu?", "acceptedAnswer": {"@type": "Answer", "text": "Nákupní cenu vydělte číslem (1 − marže). Pro marži 40 % a nákup 400 Kč: 400 ÷ 0,6 = 666,67 Kč bez DPH, s 21% DPH 806,67 Kč."}}, {"@type": "Question", "name": "Co je hrubá marže?", "acceptedAnswer": {"@type": "Answer", "text": "Tržby minus náklady na prodané zboží, vydělené tržbami. Neobsahuje dopravu, platby, balení, vratky ani reklamu."}}, {"@type": "Question", "name": "Jak souvisí marže s PNO?", "acceptedAnswer": {"@type": "Answer", "text": "Marže po všech nákladech na objednávku je hraniční PNO. Pokud reklama spotřebuje větší podíl z obratu bez DPH, objednávka je ve ztrátě."}}]}]}
+</script>
+</head>
+<body>
+<a href="#obsah" class="om-skip">Přeskočit na obsah</a>
+<div class="c1">
+
+  <nav class="c2 om-nav" aria-label="Hlavní navigace">
+    <div class="c3">
+      <a href="https://www.zdenekmatuska.cz/" class="c4">
+        <img src="/images/logo-matuska.svg" width="258" height="52" alt="Zdeněk Matuška" class="c266">
+      </a>
+      <button type="button" class="om-nav-toggle" aria-label="Otevřít menu" aria-expanded="false" aria-controls="om-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      <div class="c111 om-nav-links" id="om-menu">
+        <a href="https://www.zdenekmatuska.cz/affiliate-manazer/" class="c7">Affiliate manažer</a>
+        <a href="https://www.zdenekmatuska.cz/#sluzby" class="c7">Služby</a>
+        <a href="https://www.zdenekmatuska.cz/#reference" class="c7">Reference</a>
+        <a href="https://www.zdenekmatuska.cz/blog/" class="c112" aria-current="page">Blog</a>
+        <a href="https://www.zdenekmatuska.cz/kontakt/" class="c7">Kontakt</a>
+      </div>
+      <a href="https://www.zdenekmatuska.cz/kontakt/" class="c128">Napište mi</a>
+    </div>
+  </nav>
+
+  <main id="obsah">
+
+  <article class="om-article c267">
+    <div class="c268">
+      <a href="https://www.zdenekmatuska.cz/" class="c130">Domů</a> › <a href="https://www.zdenekmatuska.cz/blog/" class="c130">Blog</a> › <span class="c7">Výpočet marže</span>
+    </div>
+
+    <div class="c269">Ekonomika marketingu</div>
+    <h1 class="c270">Výpočet marže: vzorec, kalkulačka a rozdíl mezi marží a přirážkou</h1>
+    <div class="c271">Zdeněk Matuška · 10. 12. 2026 · 7 minut čtení</div>
+
+    <img fetchpriority="high" decoding="async" src="/images/vypocet-marze.webp" width="1600" height="900" alt="Výpočet marže: nákupní a prodejní cena, vzorec a kalkulačka na stole" class="c272">
+
+    <details class="om-toc">
+      <summary>Obsah článku <span class="om-plus" aria-hidden="true">+</span></summary>
+      <ol>
+        <li><a href="#vzorec-marze">Co je marže: vzorec marže a přirážky</a></li>
+        <li><a href="#kalkulacka">Kalkulačka marže</a></li>
+        <li><a href="#marze-vs-prirazka">Marže vs. přirážka: převod a tabulka</a></li>
+        <li><a href="#dph">Marže a DPH: počítejte vždy bez daně</a></li>
+        <li><a href="#prispevek-na-uhradu">Hrubá marže nestačí: marže po nákladech na objednávku</a></li>
+        <li><a href="#chyby">Nejčastější chyby při výpočtu marže</a></li>
+        <li><a href="#caste-otazky">Časté otázky</a></li>
+        <li><a href="#shrnuti">Shrnutí</a></li>
+      </ol>
+    </details>
+<p><strong>Marže je rozdíl mezi prodejní a nákupní cenou vyjádřený jako podíl z prodejní ceny: (prodejní cena − nákupní cena) ÷ prodejní cena × 100. Obě ceny musí být bez DPH. Přirážka používá stejný rozdíl, jen ho dělí nákupní cenou, proto vychází vždy vyšší.</strong> Z marže pak spočítáte, kolik smí stát reklama. To navazuje na článek <a href="https://www.zdenekmatuska.cz/roas-pno/" class="om-text-link">ROAS a PNO: kolik smí stát reklama</a>.</p>
+    <p>Spravuju Meta reklamy pro e-shopy a mám vlastní e-shop Zenko.cz, kde reklamu platím ze svého. Proto článek po vzorcích pokračuje tam, kde většina návodů končí: od hrubé marže k marži po nákladech na objednávku a k hranici, nad kterou reklama prodělává. Všechny příklady níže počítají se smyšleným produktem, ne s daty klienta.</p>
+
+    <h2 id="vzorec-marze">Co je marže: vzorec marže a přirážky</h2>
+    <p>Obchodní marže je podíl prodejní ceny, který vám zůstane po zaplacení zboží. Marže i přirážka mají ve vzorci stejný čitatel, liší se jen tím, čím dělíte:</p>
+    <ul>
+      <li><strong>Marže (%)</strong> = (prodejní cena − nákupní cena) ÷ prodejní cena × 100</li>
+      <li><strong>Přirážka (%)</strong> = (prodejní cena − nákupní cena) ÷ nákupní cena × 100</li>
+      <li><strong>Marže v Kč</strong> = prodejní cena − nákupní cena</li>
+    </ul>
+    <p>Smyšlený příklad: krém nakoupíte za 400 Kč bez DPH a prodáváte za 600 Kč bez DPH. Marže v korunách je 200 Kč. Marže v procentech 200 ÷ 600 = 33,3 %. Přirážka 200 ÷ 400 = 50 %. Je to stejný obchod, jen jinak vyjádřený.</p>
+    <p>Marže nikdy nedosáhne 100 %, protože byste museli zboží dostat zadarmo. Přirážka může být 200 % i víc. Když vám dodavatel nebo kolega řekne „máme 50 %“, zeptejte se, jestli myslí marži, nebo přirážku. Přirážka 50 % je marže jen 33,3 %, rozdíl skoro 17 procentních bodů.</p>
+    <p>V účetnictví se marže z celého prodeje jmenuje hrubá marže (gross margin): tržby minus náklady na prodané zboží, děleno tržbami. Vzorec je stejný, jen místo jednoho produktu dosadíte součty za období.</p>
+
+    <h2 id="kalkulacka">Kalkulačka marže</h2>
+    <p>Kalkulačka marže má tři části. První spočítá marži z nákupní a prodejní ceny, prodejní cenu můžete zadat i s DPH. Druhá spočítá, za kolik musíte prodávat, abyste měli cílovou marži. Třetí z marže po nákladech na objednávku spočítá hraniční PNO a ROAS pro reklamu (vysvětlení najdete níže).</p>
+    <div class="om-calc" id="kalkulacka-marze">
+      <div class="om-calc-t">1. Marže z nákupní a prodejní ceny</div>
+      <div class="om-calc-g">
+        <label>Nákupní cena bez DPH (Kč)<input type="text" inputmode="decimal" id="vm-nakup" value="400"></label>
+        <label>Prodejní cena (Kč)<input type="text" inputmode="decimal" id="vm-prodej" value="726"></label>
+        <label>Prodejní cena je<select id="vm-typ"><option value="s">s DPH</option><option value="bez">bez DPH</option></select></label>
+        <label>Sazba DPH<select id="vm-dph"><option value="21">21 %</option><option value="12">12 %</option><option value="0">0 %</option></select></label>
+      </div>
+      <p class="om-calc-r" aria-live="polite">Prodejní cena bez DPH <strong id="vm-bez">600 Kč</strong>. Marže <strong id="vm-kc">200 Kč</strong>, tedy <strong id="vm-pct">33,3 %</strong>. Přirážka <strong id="vm-prir">50 %</strong>.</p>
+      <div class="om-calc-t">2. Prodejní cena pro cílovou marži</div>
+      <div class="om-calc-g">
+        <label>Nákupní cena bez DPH (Kč)<input type="text" inputmode="decimal" id="vm-nakup2" value="400"></label>
+        <label>Cílová marže (%)<input type="text" inputmode="decimal" id="vm-cil" value="40"></label>
+        <label>Sazba DPH<select id="vm-dph2"><option value="21">21 %</option><option value="12">12 %</option><option value="0">0 %</option></select></label>
+      </div>
+      <p class="om-calc-r" aria-live="polite">Prodávejte za <strong id="vm-cena">666,67 Kč</strong> bez DPH, tedy <strong id="vm-cenas">806,67 Kč</strong> s DPH. Odpovídá to přirážce <strong id="vm-prir2">66,7 %</strong>.</p>
+      <div class="om-calc-t">3. Kolik smí stát reklama (hraniční PNO)</div>
+      <div class="om-calc-g">
+        <label>Prodejní cena bez DPH (Kč)<input type="text" inputmode="decimal" id="vm-p3" value="600"></label>
+        <label>Nákupní cena bez DPH (Kč)<input type="text" inputmode="decimal" id="vm-k3" value="400"></label>
+        <label>Náklady na objednávku (Kč)<input type="text" inputmode="decimal" id="vm-n3" value="100"></label>
+      </div>
+      <p class="om-calc-r" aria-live="polite">Marže po nákladech <strong id="vm-mp">100 Kč</strong>. Hraniční PNO <strong id="vm-pno">16,7 %</strong>, hraniční ROAS <strong id="vm-roas">6</strong>.</p>
+      <p class="om-calc-n">Náklady na objednávku: doprava, kterou doplácíte, platební brána, balení a vratky rozpočítané na objednávku. Plátce DPH zadává nákupní cenu bez DPH. Neplátce zadá nákupní cenu včetně DPH, protože si daň neodečte, a u prodejní ceny zvolí 0 %.</p>
+    </div>
+    <script>
+    (function(){var g=function(id){return document.getElementById(id)},
+    f=function(id){return parseFloat(g(id).value.replace(/\s/g,'').replace(',','.'))||0},
+    n1=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:1}),
+    n0=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:0}),
+    n2=new Intl.NumberFormat('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2}),
+    kc=function(x){var r=Math.round(x*100)/100;return (r%1===0?n0:n2).format(r)+' Kč'};
+    function c1(){var k=f('vm-nakup'),p=f('vm-prodej'),d=f('vm-dph')/100;
+    if(g('vm-typ').value==='s'){p=p/(1+d);}
+    var m=p-k;g('vm-bez').textContent=kc(p);g('vm-kc').textContent=kc(m);
+    g('vm-pct').textContent=p>0?n1.format(m/p*100)+' %':'–';
+    g('vm-prir').textContent=k>0?n1.format(m/k*100)+' %':'–';}
+    function c2(){var k=f('vm-nakup2'),t=f('vm-cil')/100,d=f('vm-dph2')/100;
+    if(t>=1||t<0){g('vm-cena').textContent='–';g('vm-cenas').textContent='–';g('vm-prir2').textContent='–';return;}
+    var p=k/(1-t);g('vm-cena').textContent=kc(p);g('vm-cenas').textContent=kc(p*(1+d));
+    g('vm-prir2').textContent=n1.format(t/(1-t)*100)+' %';}
+    ['vm-nakup','vm-prodej','vm-typ','vm-dph'].forEach(function(i){g(i).addEventListener('input',c1);g(i).addEventListener('change',c1)});
+    ['vm-nakup2','vm-cil','vm-dph2'].forEach(function(i){g(i).addEventListener('input',c2);g(i).addEventListener('change',c2)});
+    function c3(){var p=f('vm-p3'),m=p-f('vm-k3')-f('vm-n3');g('vm-mp').textContent=kc(m);
+    if(p>0&&m>0){g('vm-pno').textContent=n1.format(m/p*100)+' %';g('vm-roas').textContent=n1.format(p/m);}
+    else{g('vm-pno').textContent='–';g('vm-roas').textContent='reklama se nevyplatí';}}
+    ['vm-p3','vm-k3','vm-n3'].forEach(function(i){g(i).addEventListener('input',c3)});c1();c2();c3();})();
+    </script>
+
+    <h2 id="marze-vs-prirazka">Marže vs. přirážka: převod a tabulka</h2>
+    <p>Mezi marží a přirážkou se dá přepočítávat bez znalosti cen:</p>
+    <ul>
+      <li><strong>Marže</strong> = přirážka ÷ (100 + přirážka) × 100</li>
+      <li><strong>Přirážka</strong> = marže ÷ (100 − marže) × 100</li>
+      <li><strong>Prodejní cena pro cílovou marži</strong> = nákupní cena ÷ (1 − marže)</li>
+      <li><strong>Prodejní cena pro cílovou přirážku</strong> = nákupní cena × (1 + přirážka)</li>
+    </ul>
+    <p>Nejčastější páry:</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran"><table>
+      <thead><tr><th>Přirážka</th><th>Marže</th></tr></thead>
+      <tbody>
+        <tr><td>10 %</td><td>9,1 %</td></tr>
+        <tr><td>20 %</td><td>16,7 %</td></tr>
+        <tr><td>25 %</td><td>20 %</td></tr>
+        <tr><td>33,3 %</td><td>25 %</td></tr>
+        <tr><td>50 %</td><td>33,3 %</td></tr>
+        <tr><td>66,7 %</td><td>40 %</td></tr>
+        <tr><td>100 %</td><td>50 %</td></tr>
+        <tr><td>150 %</td><td>60 %</td></tr>
+        <tr><td>200 %</td><td>66,7 %</td></tr>
+      </tbody>
+    </table></div>
+    <p>Typická past: chcete marži 40 % a na nákupní cenu 400 Kč přirazíte 40 %. Prodáváte za 560 Kč a marže je jen 160 ÷ 560 = 28,6 %. Na 40 % marže potřebujete cenu 400 ÷ 0,6 = 666,67 Kč, tedy přirážku 66,7 %.</p>
+
+    <h2 id="dph">Marže a DPH: počítejte vždy bez daně</h2>
+    <p>Pro plátce DPH není daň jeho příjmem. Podle unijní směrnice o DPH se daň počítá z ceny a plátce si odečte DPH, kterou zaplatil na vstupu. Výsledek odvede státu. Marže proto patří jen k cenám bez DPH.</p>
+    <p>V Česku platí základní sazba 21 % a snížená 12 %, u některého zboží 0 %. Prodejní cenu s DPH převedete dělením: 726 Kč ÷ 1,21 = 600 Kč bez DPH.</p>
+    <p>Co se stane, když to spletete? U krému za 726 Kč s DPH a nákupu 400 Kč by výpočet z ceny s daní ukázal marži (726 − 400) ÷ 726 = 44,9 %. Skutečná marže je 33,3 %. Těch 11,6 procentního bodu ve skutečnosti patří finančnímu úřadu.</p>
+    <p>Neplátce DPH je na tom jinak. Daň z nákupu si neodečte, takže je pro něj nákladem. Do kalkulačky zadá nákupní cenu včetně DPH a prodejní cenu bez přepočtu.</p>
+
+    <h2 id="prispevek-na-uhradu">Hrubá marže nestačí: marže po nákladech na objednávku</h2>
+    <p>Hrubá marže říká, kolik vám zbude po zaplacení zboží. Každá objednávka ale stojí další peníze, které rostou s počtem prodaných kusů. V účetnictví se to, co zbude po všech variabilních nákladech, jmenuje příspěvek na úhradu (contribution margin). Z něj platíte reklamu, nájem, mzdy a zisk.</p>
+    <p>Do variabilních nákladů na objednávku patří hlavně:</p>
+    <ul>
+      <li>doprava, kterou platíte vy, nebo její část nad poplatkem zákazníka,</li>
+      <li>poplatek platební bráně nebo za dobírku,</li>
+      <li>obal, výplň, letáky,</li>
+      <li>vratky: poštovné, zboží, které už neprodáte, a čas na zpracování (rozpočítané na všechny objednávky).</li>
+    </ul>
+    <p>Smyšlený příklad s krémem za 600 Kč bez DPH a hrubou marží 200 Kč:</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran"><table>
+      <thead><tr><th>Položka</th><th>Kč na objednávku</th></tr></thead>
+      <tbody>
+        <tr><td>Hrubá marže</td><td>200</td></tr>
+        <tr><td>Doprava doplacená e-shopem</td><td>−60</td></tr>
+        <tr><td>Platební brána</td><td>−12</td></tr>
+        <tr><td>Obal a balení</td><td>−15</td></tr>
+        <tr><td>Vratky rozpočítané na objednávku</td><td>−13</td></tr>
+        <tr><td><strong>Marže po nákladech na objednávku</strong></td><td><strong>100 (16,7 % z 600 Kč)</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>Z 33,3 % hrubé marže zbylo 16,7 %. To je zároveň hraniční PNO: když vás reklama stojí víc než 16,7 % z obratu bez DPH, na každé objednávce proděláváte. Odpovídající hraniční ROAS je 600 ÷ 100 = 6. Jak s PNO a ROAS řídit kampaně, popisuje článek o ROAS a PNO odkázaný v úvodu.</p>
+    <p>Pozor, PNO i ROAS musí počítat se stejným obratem jako marže, tedy bez DPH. Když reklamní systém hlásí hodnotu konverze s DPH, hraniční ROAS se posune. A protože Meta i Google zpravidla nevidí vratky, jejich čísla vypadají lépe než výsledek v e-shopu.</p>
+    <p>Z hraničního PNO se dá odvodit i rozumný rozpočet. Kolik reálně stojí reklama na Facebooku a podle čeho se cena mění, popisuji v článku <a href="https://www.zdenekmatuska.cz/reklama-na-facebooku-cena/" class="om-text-link">kolik stojí reklama na Facebooku</a>. Jak nastavit kampaně, aby se v hranici udržely, najdete v návodu <a href="https://www.zdenekmatuska.cz/meta-reklama-pro-eshop/" class="om-text-link">Meta reklama pro e-shop</a>.</p>
+
+    <h2 id="chyby">Nejčastější chyby při výpočtu marže</h2>
+    <ul>
+      <li><strong>Záměna marže a přirážky.</strong> Cena se nastaví přirážkou a v reportu se pak čte jako marže.</li>
+      <li><strong>Míchání cen s DPH a bez DPH.</strong> Nákup bez daně, prodej s daní. Marže vyjde vyšší, než je.</li>
+      <li><strong>Výpočet z ceníkové ceny místo prodané.</strong> Slevy, kupóny a dárky k objednávce marži snižují. Počítejte z toho, co zákazník opravdu zaplatil.</li>
+      <li><strong>Hrubá marže jako strop pro reklamu.</strong> Kdo nastaví hraniční PNO podle hrubé marže, prodělává na každé objednávce o dopravu, platbu, balení a vratky.</li>
+      <li><strong>Jedna průměrná marže pro celý sortiment.</strong> Když reklama tlačí hlavně zboží s nízkou marží, průměr vám nepomůže. Hlídejte marži po kategoriích.</li>
+      <li><strong>Stará nákupní cena.</strong> Dodavatel zdraží, kurz se pohne a cena v e-shopu zůstane. Nákupní ceny kontrolujte při každé nové objednávce zboží.</li>
+    </ul>
+
+    <h2 id="caste-otazky">Časté otázky</h2>
+    <p><strong>Jak vypočítat marži v procentech?</strong> Od prodejní ceny bez DPH odečtěte nákupní cenu bez DPH, výsledek vydělte prodejní cenou a vynásobte stem. Při nákupu za 400 Kč a prodeji za 600 Kč je marže 33,3 %.</p>
+    <p><strong>Jaký je rozdíl mezi marží a přirážkou?</strong> Marže je zisk jako podíl z prodejní ceny, přirážka jako podíl z nákupní ceny. Přirážka 50 % odpovídá marži 33,3 %, přirážka 100 % marži 50 %.</p>
+    <p><strong>Počítá se marže s DPH, nebo bez?</strong> Bez DPH. DPH plátce odvádí státu, takže do marže nepatří. Neplátce ale započítá DPH z nákupu do nákupní ceny.</p>
+    <p><strong>Jak z marže spočítat prodejní cenu?</strong> Nákupní cenu vydělte číslem (1 − marže). Pro marži 40 % a nákup 400 Kč: 400 ÷ 0,6 = 666,67 Kč bez DPH, s 21% DPH 806,67 Kč.</p>
+    <p><strong>Co je hrubá marže?</strong> Tržby minus náklady na prodané zboží, vydělené tržbami. Neobsahuje dopravu, platby, balení, vratky ani reklamu.</p>
+    <p><strong>Jak souvisí marže s PNO?</strong> Marže po všech nákladech na objednávku je hraniční PNO. Pokud reklama spotřebuje větší podíl z obratu bez DPH, objednávka je ve ztrátě.</p>
+
+    <h2 id="shrnuti">Shrnutí</h2>
+    <p>Marže se počítá z prodejní ceny, přirážka z nákupní, a obojí vždy bez DPH. Pro ceny používejte vzorec nákupní cena ÷ (1 − marže). Pro reklamu je důležitější marže po dopravě, platbách, balení a vratkách, protože právě ta určuje hraniční PNO. Pokud chcete marži, rozpočet a reklamu propojit do jednoho plánu, podívejte se na službu <a href="https://www.zdenekmatuska.cz/online-marketing-breclav/" class="om-text-link">online marketing Břeclav</a>, nebo mi rovnou <a href="https://www.zdenekmatuska.cz/kontakt/" class="om-text-link">napište</a>.</p>
+
+    <div class="c276">
+      <h3 class="c277">Zdroje</h3>
+      <ul>
+        <li><a href="https://www.shopify.com/blog/markup-vs-margin-whats-the-difference" rel="noopener">Shopify: Markup vs. Margin: What's the Difference? (vzorce, převod, tabulka přirážka → marže)</a></li>
+        <li><a href="https://corporatefinanceinstitute.com/resources/accounting/gross-margin-ratio/" rel="noopener">Corporate Finance Institute: Gross Margin Ratio</a></li>
+        <li><a href="https://corporatefinanceinstitute.com/resources/accounting/contribution-margin-ratio-formula/" rel="noopener">Corporate Finance Institute: Contribution Margin Ratio</a></li>
+        <li><a href="https://eur-lex.europa.eu/legal-content/CS/TXT/HTML/?uri=CELEX:02006L0112-20250101" rel="noopener">EUR-Lex: Směrnice Rady 2006/112/ES o společném systému daně z přidané hodnoty</a></li>
+        <li><a href="https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm" rel="noopener">Evropská komise, Your Europe: VAT rates in EU countries</a></li>
+        <li>Vlastní praxe ze správy Meta reklam e-shopů a vlastního e-shopu Zenko.cz</li>
+      </ul>
+    </div>
+    <div class="c278">
+      <img loading="lazy" decoding="async" src="/images/zdenek.webp" width="650" height="650" alt="Zdeněk Matuška" class="c279">
+      <div class="c280">
+        <div class="c179">O autorovi</div>
+        <div class="c281">Zdeněk Matuška</div>
+        <p class="c282">Marketingový stratég z Břeclavi. Spravuju Meta reklamy pro e-shopy a mám vlastní e-shop Zenko.cz, kde reklamu platím ze svého, takže rozpočet vždycky počítám od marže.</p>
+        <div class="c283">
+          <a href="https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/" rel="noopener">LinkedIn ↗</a>
+          <a href="mailto:jsem@zdenekmatuska.cz">jsem@zdenekmatuska.cz</a>
+          <a href="tel:+420737462274">+420 737 462 274</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="c70">
+    <h2 class="c204">Mohlo by vás zajímat</h2>
+    <div class="c205">
+      <a href="https://www.zdenekmatuska.cz/roas-pno/" class="c206">
+        <div class="c94">Článek</div>
+        <div class="c207">ROAS a PNO: kolik smí stát reklama</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+      <a href="https://www.zdenekmatuska.cz/meta-reklama-pro-eshop/" class="c206">
+        <div class="c94">Článek</div>
+        <div class="c207">Meta reklama pro e-shop</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+      <a href="https://www.zdenekmatuska.cz/online-marketing-breclav/" class="c206">
+        <div class="c94">Služba</div>
+        <div class="c207">Online marketing Břeclav: správa marketingu</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="c221">
+    <div class="c97">
+      <h2 class="c223">Nevíte, kolik si můžete dovolit utratit za reklamu?</h2>
+      <p class="c284">Pošlete mi marži a náklady na objednávku. Spočítám s vámi, kde je hranice zisku, a navrhnu, jak podle ní řídit reklamu.</p>
+      <a href="https://www.zdenekmatuska.cz/kontakt/" class="c100">Napsat Zdeňkovi</a>
+    </div>
+  </section>
+
+  </main>
+  <footer class="c103">
+    <div class="c61">
+      <div class="c104">
+        <div class="c105">
+          <img loading="lazy" decoding="async" src="/images/logo-matuska.svg" width="258" height="52" alt="Zdeněk Matuška" class="c106">
+          <p class="c107">Marketingová strategie, affiliate a weby, které vydělávají.</p>
+        </div>
+        <div>
+          <h2 class="c108">Služby</h2>
+          <div class="c109">
+            <a href="https://www.zdenekmatuska.cz/affiliate-manazer/" class="c102">Affiliate manažer</a>
+            <a href="https://www.zdenekmatuska.cz/#sluzby" class="c102">Kompletní správa marketingu</a>
+            <a href="https://www.zdenekmatuska.cz/sprava-reklam-na-facebooku/" class="c102">Správa reklam na Facebooku</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-breclav/" class="c102">Tvorba webů</a>
+            <a href="https://www.zdenekmatuska.cz/#sluzby" class="c102">Audit marketingu a webu</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="c108">Blog a lokální služby</h2>
+          <div class="c109">
+            <a href="https://www.zdenekmatuska.cz/blog/" class="c102">Nejnovější články</a>
+            <a href="https://www.zdenekmatuska.cz/online-marketing-breclav/" class="c102">Online marketing Břeclav</a>
+            <a href="https://www.zdenekmatuska.cz/online-marketing-hodonin/" class="c102">Online marketing Hodonín</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-breclav/" class="c102">Tvorba webových stránek Břeclav</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-hodonin/" class="c102">Tvorba webových stránek Hodonín</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="c108">Kontakt</h2>
+          <div class="c109">
+            <a href="mailto:jsem@zdenekmatuska.cz" class="c102">jsem@zdenekmatuska.cz</a>
+            <a href="tel:+420737462274" class="c102">+420 737 462 274</a>
+            <a href="https://www.zdenekmatuska.cz/kontakt/" class="c102">Kontakt</a>
+            <a href="https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/" rel="noopener" class="c102">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="c110">© 2026 Zdeněk Matuška</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

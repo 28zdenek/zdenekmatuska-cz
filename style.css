@@ -578,3 +578,5 @@ body.kontakt a.om-skip,body.kontakt a.om-skip:hover{color:var(--ink)}
 .om-calc input:focus-visible{outline:2px solid var(--forest-2);outline-offset:1px}
 .om-article .om-calc-r{margin:18px 0 6px;font-size:17px}
 .om-article .om-calc-n{margin:0;font-size:14px;color:var(--muted)}
+
+.om-article code{overflow-wrap:anywhere}.om-article pre{max-width:100%;overflow-x:auto;background:var(--bg,#FAFCE8);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.85em;line-height:1.5}.om-article pre code{border:0;padding:0;background:none;overflow-wrap:normal;white-space:pre}

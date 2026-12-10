@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNO a ROAS: výpočet, kalkulačka a hraniční hodnota (2027)</title>
+<meta name="description" content="PNO = náklady na reklamu ÷ tržby bez DPH × 100 %, ROAS = tržby ÷ náklady. Kalkulačka spočítá obojí i hraniční PNO z marže, a hned víte, jestli reklama vydělává.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.zdenekmatuska.cz/roas-pno/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Zdeněk Matuška">
+<meta property="og:title" content="PNO a ROAS: výpočet, kalkulačka a hraniční hodnota (2027)">
+<meta property="og:description" content="PNO = náklady na reklamu ÷ tržby bez DPH × 100 %, ROAS = tržby ÷ náklady. Kalkulačka spočítá obojí i hraniční PNO z marže, a hned víte, jestli reklama vydělává.">
+<meta property="og:url" content="https://www.zdenekmatuska.cz/roas-pno/">
+<meta property="og:image" content="https://www.zdenekmatuska.cz/images/roas-pno.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.zdenekmatuska.cz/images/roas-pno.jpg">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-700-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=20261210a">
+<script src="/script.js" defer></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "PNO a ROAS: vzorec, kalkulačka a kolik je dost pro e-shop", "description": "PNO = náklady na reklamu ÷ tržby bez DPH × 100 %, ROAS = tržby ÷ náklady. Kalkulačka spočítá obojí i hraniční PNO z marže, a hned víte, jestli reklama vydělává.", "image": "https://www.zdenekmatuska.cz/images/roas-pno.jpg", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "cs-CZ", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.zdenekmatuska.cz/roas-pno/"}, "author": {"@id": "https://www.zdenekmatuska.cz/#zdenek"}, "publisher": {"@id": "https://www.zdenekmatuska.cz/#zdenek"}}, {"@type": "Person", "@id": "https://www.zdenekmatuska.cz/#zdenek", "name": "Zdeněk Matuška", "jobTitle": "Marketingový stratég a affiliate manažer", "url": "https://www.zdenekmatuska.cz/", "email": "jsem@zdenekmatuska.cz", "telephone": "+420737462274", "image": "https://www.zdenekmatuska.cz/images/zdenek.webp", "knowsAbout": ["affiliate marketing", "výkonnostní marketing", "e-mail marketing", "Meta Ads"], "sameAs": ["https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domů", "item": "https://www.zdenekmatuska.cz/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.zdenekmatuska.cz/blog/"}, {"@type": "ListItem", "position": 3, "name": "PNO a ROAS: vzorec, kalkulačka a kolik je dost pro e-shop", "item": "https://www.zdenekmatuska.cz/roas-pno/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Co znamená zkratka PNO?", "acceptedAnswer": {"@type": "Answer", "text": "Podíl nákladů na obratu. Říká, kolik procent tržeb bez DPH tvoří náklady na reklamu. Počítá se jako náklady ÷ tržby × 100 %."}}, {"@type": "Question", "name": "Jaké PNO je dobré?", "acceptedAnswer": {"@type": "Answer", "text": "Takové, které je pod vaší hraniční hodnotou, tedy pod hrubou marží po odečtení dopravy, plateb a vratek. Jedno číslo pro všechny e-shopy neexistuje. Při marži 25 % je PNO 20 % na hraně, při marži 60 % je pohodlné."}}, {"@type": "Question", "name": "Jak převést ROAS na PNO?", "acceptedAnswer": {"@type": "Answer", "text": "Vydělte 100 hodnotou ROAS. ROAS 4 je PNO 25 %, ROAS 8 je PNO 12,5 %."}}, {"@type": "Question", "name": "Je ROAS 400 % totéž co ROAS 4?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Google Ads pracuje s procenty, Meta s poměrem. Obojí znamená 4 Kč tržeb na 1 Kč útraty."}}, {"@type": "Question", "name": "Jaký je rozdíl mezi ROAS a ROI?", "acceptedAnswer": {"@type": "Answer", "text": "ROAS počítá s tržbami, ROI se ziskem. ROI odečítá od tržeb i náklady na zboží a další výdaje, takže ukazuje, jestli reklama vydělala."}}, {"@type": "Question", "name": "Proč mám v Metě vyšší ROAS než v GA4?", "acceptedAnswer": {"@type": "Answer", "text": "Meta počítá i nákupy po zobrazení reklamy a má vlastní atribuční okno. GA4 dělí zásluhu mezi všechny kanály a zobrazení na Facebooku nevidí."}}, {"@type": "Question", "name": "Mám do PNO počítat i odměnu agentury?", "acceptedAnswer": {"@type": "Answer", "text": "Pro hodnocení kampaně stačí útrata v systému. Pro celkové PNO a MER odměnu přičtěte, jinak vám ze zisku chybí."}}]}]}
+</script>
+</head>
+<body>
+<a href="#obsah" class="om-skip">Přeskočit na obsah</a>
+<div class="c1">
+
+  <nav class="c2 om-nav" aria-label="Hlavní navigace">
+    <div class="c3">
+      <a href="https://www.zdenekmatuska.cz/" class="c4">
+        <img src="/images/logo-matuska.svg" width="258" height="52" alt="Zdeněk Matuška" class="c266">
+      </a>
+      <button type="button" class="om-nav-toggle" aria-label="Otevřít menu" aria-expanded="false" aria-controls="om-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      <div class="c111 om-nav-links" id="om-menu">
+        <a href="https://www.zdenekmatuska.cz/affiliate-manazer/" class="c7">Affiliate manažer</a>
+        <a href="https://www.zdenekmatuska.cz/#sluzby" class="c7">Služby</a>
+        <a href="https://www.zdenekmatuska.cz/#reference" class="c7">Reference</a>
+        <a href="https://www.zdenekmatuska.cz/blog/" class="c112" aria-current="page">Blog</a>
+        <a href="https://www.zdenekmatuska.cz/kontakt/" class="c7">Kontakt</a>
+      </div>
+      <a href="https://www.zdenekmatuska.cz/kontakt/" class="c128">Napište mi</a>
+    </div>
+  </nav>
+
+  <main id="obsah">
+
+  <article class="om-article c267">
+    <div class="c268">
+      <a href="https://www.zdenekmatuska.cz/" class="c130">Domů</a> › <a href="https://www.zdenekmatuska.cz/blog/" class="c130">Blog</a> › <span class="c7">PNO a ROAS</span>
+    </div>
+
+    <div class="c269">Ekonomika marketingu</div>
+    <h1 class="c270">PNO a ROAS: vzorec, kalkulačka a kolik je dost pro e-shop</h1>
+    <div class="c271">Zdeněk Matuška · 10. 12. 2026 · 16 minut čtení</div>
+
+    <img fetchpriority="high" decoding="async" src="/images/roas-pno.webp" width="1600" height="900" alt="PNO a ROAS: výpočet návratnosti reklamy e-shopu z tržeb, nákladů a marže" class="c272">
+
+    <details class="om-toc">
+      <summary>Obsah článku <span class="om-plus" aria-hidden="true">+</span></summary>
+      <ol>
+        <li><a href="#co-je-pno">Co je PNO a jak ho spočítat</a></li>
+        <li><a href="#co-je-roas">Co je ROAS</a></li>
+        <li><a href="#prevod-pno-roas">Převod PNO na ROAS a zpět</a></li>
+        <li><a href="#kalkulacka">Kalkulačka PNO a ROAS</a></li>
+        <li><a href="#hranicni-pno">Hraniční PNO: kolik si můžete dovolit</a></li>
+        <li><a href="#cilove-pno">Cílové PNO vs. hraniční PNO</a></li>
+        <li><a href="#roas-meta-ga4-eshop">ROAS v Metě, v GA4 a v e-shopu</a></li>
+        <li><a href="#mer">MER: celkové PNO za celý marketing</a></li>
+        <li><a href="#proc-roas-klame">Proč samotný ROAS klame</a></li>
+        <li><a href="#priklady">Příklady výpočtu</a></li>
+        <li><a href="#chyby">Nejčastější chyby při výpočtu PNO a ROAS</a></li>
+        <li><a href="#caste-otazky">Časté otázky</a></li>
+        <li><a href="#shrnuti">Shrnutí</a></li>
+      </ol>
+    </details>
+<p><strong>PNO (podíl nákladů na obratu) říká, kolik procent tržeb bez DPH vás stála reklama: PNO = náklady na reklamu ÷ tržby bez DPH × 100 %. ROAS je obrácený pohled: kolik korun tržeb přinesla jedna koruna za reklamu, ROAS = tržby ÷ náklady. PNO 20 % odpovídá ROAS 5.</strong> Jestli je to dost, určuje vaše marže.</p>
+    <p>Spravuju Meta reklamy pro e-shopy a na vlastním e-shopu Zenko.cz platím reklamu ze svého. U každého klienta sleduju ROAS v Ads Manageru, ale rozhoduju podle objednávek v e-shopu a podle celkového PNO za celý marketing. Níž najdete vzorce, převodní tabulku, kalkulačku a hlavně výpočet hraniční PNO, od které reklama prodělává. K tomu budete potřebovat znát svou marži, postup je v článku <a href="https://www.zdenekmatuska.cz/vypocet-marze/" class="om-text-link">jak spočítat marži e-shopu</a>.</p>
+
+    <h2 id="co-je-pno">Co je PNO a jak ho spočítat</h2>
+    <p>PNO (podíl nákladů na obratu) spočítáte tak, že náklady na reklamu vydělíte tržbami bez DPH a vynásobíte stem. Zkratku PNO používají hlavně české e-shopy a PPC specialisté, v zahraničí se místo ní sleduje hlavně ROAS. Vzorec:</p>
+    <p><strong>PNO = náklady na reklamu ÷ tržby bez DPH × 100 %</strong></p>
+    <p>Příklad: za měsíc utratíte za reklamu 20 000 Kč a reklama přinese objednávky za 100 000 Kč bez DPH. PNO je 20 000 ÷ 100 000 × 100 % = 20 %. Z každé stokoruny tržeb dáte dvacet korun reklamě.</p>
+    <h3>Co patří do nákladů</h3>
+    <p>Do nákladů patří útrata v reklamním systému bez DPH. Jestli započítáte i odměnu agentury nebo freelancera, je na vás, jen to dělejte pořád stejně. Já počítám dvě čísla: PNO kampaně (jen útrata za reklamu) a celkové PNO marketingu (všechno, co marketing stojí). K tomu druhému se dostanu v části o MER.</p>
+    <h3>Proč tržby bez DPH</h3>
+    <p>DPH nejsou vaše peníze, odvádíte ho státu. Kdybyste PNO počítali z tržeb s DPH, vyšlo by nižší, než ve skutečnosti je. Při sazbě 21 % se z PNO 20 % stane zhruba 16,5 % a kampaň vypadá lépe, než si zaslouží. Pozor hlavně na reklamní systémy, které berou hodnotu objednávky z měřicího kódu. Co do nich e-shop pošle, to ukážou.</p>
+    <h3>Jak číst výsledek</h3>
+    <p>Nižší PNO znamená, že reklama stojí menší díl tržeb. Neznamená to automaticky víc peněz na účtu. Kampaň s PNO 8 % může přinést zisk 5 000 Kč, kampaň s PNO 25 % zisk 30 000 Kč, protože prodala víc. PNO ukazuje efektivitu útraty, ale kolik vyděláte, z něj nevyčtete. Proto ho vždy porovnávejte s hraniční hodnotou z marže.</p>
+
+    <h2 id="co-je-roas">Co je ROAS</h2>
+    <p>ROAS (return on ad spend, návratnost výdajů na reklamu) udává, kolik korun tržeb přinesla jedna koruna utracená za reklamu. Uvidíte ho v Meta Ads Manageru i v Google Ads. Vzorec:</p>
+    <p><strong>ROAS = tržby z reklamy ÷ náklady na reklamu</strong></p>
+    <p>Ve stejném příkladu jako výše: 100 000 ÷ 20 000 = 5. Každá koruna za reklamu přinesla pět korun tržeb. Stejné číslo se zapisuje jako 5, 5× nebo 500 %. Google Ads pracuje s procenty: cílový ROAS popisuje jako průměrnou hodnotu konverze, kterou chcete získat za každý dolar utracený za reklamu, a v nápovědě uvádí příklad 5 dolarů tržeb ÷ 1 dolar útraty × 100 % = cílový ROAS 500 %. V Google Ads najdete ROAS ve sloupci Hodnota konv./náklady, stačí ho vynásobit stem.</p>
+    <p>ROAS je u reklamních systémů oblíbený, protože se dobře optimalizuje: čím vyšší, tím lépe. Má ale stejnou slabinu jako PNO. Pracuje s tržbami, ne se ziskem. ROAS 5 u zboží s marží 15 % znamená ztrátu, ROAS 2 u zboží s marží 70 % slušný zisk.</p>
+
+    <h2 id="prevod-pno-roas">Převod PNO na ROAS a zpět</h2>
+    <p>PNO a ROAS jsou dvě strany téže věci. Jedno je převrácená hodnota druhého:</p>
+    <ul>
+      <li><strong>PNO = 1 ÷ ROAS × 100 %</strong>, tedy PNO v procentech = 100 ÷ ROAS</li>
+      <li><strong>ROAS = 1 ÷ PNO</strong>, tedy ROAS = 100 ÷ PNO v procentech</li>
+    </ul>
+    <p>ROAS 4 je PNO 25 %. PNO 10 % je ROAS 10. Když vám agentura hlásí ROAS a vy jste zvyklí na PNO, stačí vydělit sto.</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th>PNO</th><th>ROAS</th><th>ROAS v %</th><th>Z 1 000 Kč tržeb jde na reklamu</th></tr></thead>
+        <tbody>
+          <tr><td>5 %</td><td>20</td><td>2 000 %</td><td>50 Kč</td></tr>
+          <tr><td>10 %</td><td>10</td><td>1 000 %</td><td>100 Kč</td></tr>
+          <tr><td>15 %</td><td>6,67</td><td>667 %</td><td>150 Kč</td></tr>
+          <tr><td>20 %</td><td>5</td><td>500 %</td><td>200 Kč</td></tr>
+          <tr><td>25 %</td><td>4</td><td>400 %</td><td>250 Kč</td></tr>
+          <tr><td>30 %</td><td>3,33</td><td>333 %</td><td>300 Kč</td></tr>
+          <tr><td>40 %</td><td>2,5</td><td>250 %</td><td>400 Kč</td></tr>
+          <tr><td>50 %</td><td>2</td><td>200 %</td><td>500 Kč</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Všimněte si, že vztah není lineární. Skok z ROAS 2 na 3 sníží PNO o 17 procentních bodů, skok z ROAS 8 na 9 jen o necelé 1,4 bodu. Proto mi u vysokých ROAS nepřijde rozumné honit další desetinky. Rozdíl v penězích je malý a kampaň se tím obvykle zmenší.</p>
+
+    <h2 id="kalkulacka">Kalkulačka PNO a ROAS</h2>
+    <p>Zadejte tržby z reklamy bez DPH, útratu za reklamu a hrubou marži. Pokud znáte i náklady na dopravu, platby a balení, které platíte vy, zadejte je jako procento z tržeb. Kalkulačka spočítá PNO, ROAS, hraniční hodnoty a kolik vám po zaplacení reklamy zůstane.</p>
+    <div class="om-calc" id="kalkulacka-pno">
+      <div class="om-calc-t">Kalkulačka: PNO, ROAS a hraniční hodnota</div>
+      <div class="om-calc-g">
+        <label>Tržby z reklamy bez DPH (Kč)<input type="text" inputmode="decimal" id="pn-trzby" value="100000"></label>
+        <label>Náklady na reklamu bez DPH (Kč)<input type="text" inputmode="decimal" id="pn-naklady" value="20000"></label>
+        <label>Hrubá marže (%)<input type="text" inputmode="decimal" id="pn-marze" value="40"></label>
+        <label>Doprava, platby, balení (% z tržeb, nepovinné)<input type="text" inputmode="decimal" id="pn-fulfil" value="0"></label>
+      </div>
+      <p class="om-calc-r" aria-live="polite">PNO: <strong id="pn-pno">20 %</strong>, ROAS: <strong id="pn-roas">5</strong>.<br>Hraniční PNO: <strong id="pn-hpno">40 %</strong>, hraniční ROAS: <strong id="pn-hroas">2,5</strong>.<br><span id="pn-verdikt">Po zaplacení reklamy vám zůstane <strong>20 000 Kč</strong>. Kampaň vydělává.</span></p>
+      <p class="om-calc-n">Výpočet nezahrnuje vrácené objednávky, mzdy, nájem ani další fixní náklady. Počítá jen s objednávkami, které reklamě připsal váš měřicí nástroj.</p>
+    </div>
+    <script>
+    (function(){var g=function(id){return document.getElementById(id)},
+    f=function(id){var v=parseFloat(g(id).value.replace(/\s/g,'').replace(',','.'));return isFinite(v)&&v>0?v:0},
+    n1=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:1}),
+    n2=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:2}),
+    n0=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:0});
+    function c(){var t=f('pn-trzby'),k=f('pn-naklady'),m=f('pn-marze'),d=f('pn-fulfil'),h=m-d,
+    zisk=Math.round(t*h/100-k),v=g('pn-verdikt');
+    g('pn-pno').textContent=t>0?n1.format(k/t*100)+' %':'–';
+    g('pn-roas').textContent=k>0?n2.format(t/k):'–';
+    g('pn-hpno').textContent=h>0?n1.format(h)+' %':'0 %';
+    g('pn-hroas').textContent=h>0?n2.format(100/h):'–';
+    if(h<=0){v.innerHTML='Marže nepokryje ani dopravu a balení. Reklama se nemůže zaplatit.';return;}
+    if(t<=0){v.innerHTML='Zadejte tržby z reklamy.';return;}
+    if(zisk>0){v.innerHTML='Po zaplacení reklamy vám zůstane <strong>'+n0.format(zisk)+' Kč</strong>. Kampaň vydělává.';}
+    else if(zisk<0){v.innerHTML='Kampaň prodělává <strong>'+n0.format(-zisk)+' Kč</strong>. Marže nepokryje náklady na reklamu.';}
+    else{v.innerHTML='Kampaň je přesně na nule.';}}
+    ['pn-trzby','pn-naklady','pn-marze','pn-fulfil'].forEach(function(i){g(i).addEventListener('input',c)});c();})();
+    </script>
+    <p>Když kalkulačka ukáže, že kampaň vydělává, znamená to, že hrubá marže z objednávek pokryla reklamu a náklady na doručení. Nájem, mzdy a další fixní náklady z toho teprve musíte zaplatit.</p>
+
+    <h2 id="hranicni-pno">Hraniční PNO: kolik si můžete dovolit</h2>
+    <p>Hraniční PNO (anglicky break-even) je hodnota, při které vám reklama spolkne celou marži a nezůstane nic. V nejjednodušší podobě platí:</p>
+    <p><strong>Hraniční PNO = hrubá marže v %</strong><br><strong>Hraniční ROAS = 100 ÷ hrubá marže v %</strong></p>
+    <p>Hrubou marží myslím rozdíl mezi prodejní cenou bez DPH a nákupní cenou bez DPH, vyjádřený jako procento z prodejní ceny. Pozor na záměnu s přirážkou. Když zboží za 600 Kč prodáváte za 1 000 Kč, přirážka je 66,7 %, ale marže jen 40 %. Hraniční PNO je v tom případě 40 %, ne 66,7 %.</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th>Hrubá marže</th><th>Hraniční PNO</th><th>Hraniční ROAS</th><th>Hraniční PNO při nákladech na doručení 8 % tržeb</th><th>Hraniční ROAS po odečtení 8 %</th></tr></thead>
+        <tbody>
+          <tr><td>20 %</td><td>20 %</td><td>5</td><td>12 %</td><td>8,33</td></tr>
+          <tr><td>25 %</td><td>25 %</td><td>4</td><td>17 %</td><td>5,88</td></tr>
+          <tr><td>30 %</td><td>30 %</td><td>3,33</td><td>22 %</td><td>4,55</td></tr>
+          <tr><td>35 %</td><td>35 %</td><td>2,86</td><td>27 %</td><td>3,70</td></tr>
+          <tr><td>40 %</td><td>40 %</td><td>2,5</td><td>32 %</td><td>3,13</td></tr>
+          <tr><td>50 %</td><td>50 %</td><td>2</td><td>42 %</td><td>2,38</td></tr>
+          <tr><td>60 %</td><td>60 %</td><td>1,67</td><td>52 %</td><td>1,92</td></tr>
+          <tr><td>70 %</td><td>70 %</td><td>1,43</td><td>62 %</td><td>1,61</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Hodnota 8 % v tabulce je jen příklad pro výpočet. Svoje číslo si spočítejte z faktur za dopravu a platební bránu.</p>
+    <h3>Co od marže odečíst, než ji porovnáte s PNO</h3>
+    <p>Marže z ceníku je skoro vždycky vyšší, než kolik vám z objednávky reálně zůstane. Před porovnáním s PNO od ní odečtěte variabilní náklady, které nesete na každou objednávku:</p>
+    <ul>
+      <li><strong>Doprava zdarma nebo dotovaná doprava.</strong> Pokud zákazník platí méně, než vás doprava stojí, rozdíl jde z marže.</li>
+      <li><strong>Platební brána a dobírka.</strong> Poplatky za platbu kartou se počítají z ceny objednávky, takže se dají přepočítat na procento.</li>
+      <li><strong>Balení a expedice.</strong> Krabice, výplň, práce skladu nebo poplatek fulfillmentu.</li>
+      <li><strong>Vratky a reklamace.</strong> Vrácené zboží snižuje tržby, ale reklama za objednávku už je zaplacená.</li>
+      <li><strong>Slevové kódy.</strong> Pokud je v reportu tržba před slevou, je marže ve skutečnosti nižší.</li>
+      <li><strong>Provize a poplatky dalším stranám.</strong> Affiliate provize, poplatky srovnávačům, odměna za správu kampaní, pokud ji nepočítáte v nákladech na reklamu.</li>
+    </ul>
+    <p>Když to všechno odečtete, dostanete příspěvek na úhradu, tedy kolik vám z objednávky zbude na reklamu, fixní náklady a zisk. Teprve tohle procento je vaše skutečná hraniční PNO.</p>
+
+    <h2 id="cilove-pno">Cílové PNO vs. hraniční PNO</h2>
+    <p>Hraniční PNO je strop. Na hranici reklama zaplatí sama sebe, ale nezbude nic na nájem, mzdy a zisk. Cílové PNO proto nastavujte pod hranicí. O kolik, záleží na tom, co od reklamy chcete:</p>
+    <ul>
+      <li><strong>Zisk z každé objednávky.</strong> Cílové PNO výrazně pod hranicí. Kampaň bude menší, ale každá objednávka vydělá.</li>
+      <li><strong>Růst a noví zákazníci.</strong> Cílové PNO blízko hranice, nebo u nových zákazníků dočasně i nad ní, pokud víte, že se vám vracejí. To ale musíte mít ověřené z dat e-shopu, ne z dojmu.</li>
+      <li><strong>Výprodej zásob.</strong> Zboží, které leží ve skladu, můžete propagovat s vyšším PNO. Peníze v něm jsou už tak zamrzlé.</li>
+    </ul>
+    <p>Cílové PNO taky určuje, jak velká kampaň může být. Google v nápovědě k cílovému ROAS výslovně upozorňuje, že příliš vysoký cíl může omezit množství provozu, které vaše reklamy dostanou. Čím přísnější cíl, tím méně aukcí reklama vyhraje. Tržby klesnou, i když PNO vypadá krásně. Kolik do reklamy dát, rozebírám v článku <a href="https://www.zdenekmatuska.cz/reklama-na-facebooku-cena/" class="om-text-link">kolik stojí reklama na Facebooku a jak nastavit rozpočet</a>.</p>
+    <p>U Meta kampaní, které spravuju, měním rozpočet o 10–20 % podle výsledků za poslední 3 dny. Když je PNO pod cílem, přidávám. Když je nad ním, ubírám. Velké skoky v rozpočtu kampaň rozhodí a čísla za první dny po změně pak nic neříkají.</p>
+
+    <h2 id="roas-meta-ga4-eshop">ROAS v Metě, v GA4 a v e-shopu</h2>
+    <p>Stejná kampaň má obvykle tři různé ROAS. Meta ukáže jedno číslo, Google Analytics 4 druhé, e-shop třetí. Každý z nástrojů počítá jinak.</p>
+    <h3>Meta Ads Manager</h3>
+    <p>Meta připisuje nákup reklamě, pokud proběhl v atribučním okně po kliknutí nebo po zhlédnutí reklamy. Podle dokumentace Meta pro vývojáře se ROAS počítá z událostí Purchase z Meta Pixelu a aplikací a jeho hodnota závisí na zvoleném atribučním okně, například 7 dní po kliknutí nebo 1 den po zobrazení. Meta navíc upozorňuje, že data z posledních dní nejsou zralá: část lidí, kteří klikli nedávno, ještě nenakoupila. Do ROAS v Metě se tak počítají i nákupy lidí, kteří reklamu jen viděli a pak přišli jinou cestou. Proto bývá ROAS v Metě vyšší než v GA4. Jak kampaně na Metě stavím, popisuju v průvodci <a href="https://www.zdenekmatuska.cz/meta-reklama-pro-eshop/" class="om-text-link">Meta reklama pro e-shop</a>.</p>
+    <h3>Google Analytics 4</h3>
+    <p>GA4 dělí zásluhu mezi všechny kanály, přes které zákazník přišel. Výchozí model atribuce je podle nápovědy Googlu datový (data-driven), u akvizičních klíčových událostí s oknem 30 dní a u ostatních 90 dní. GA4 ale nevidí zobrazení reklamy na Facebooku bez prokliku. Kanál, který lidi hlavně oslovuje a sám je na web nepřivádí, v GA4 obvykle vychází hůř, než si zaslouží.</p>
+    <h3>E-shop</h3>
+    <p>E-shop zná skutečné objednávky po stornech a vratkách, ale většinou neví, odkud zákazník přišel. Proto výsledky z reklamních systémů vždy kontroluju proti objednávkám v e-shopu. Pokud Meta hlásí víc nákupů, než e-shop za stejné období vůbec dostal, hledejte chybu v měření. Proč se čísla liší a kterému věřit, rozebírám podrobně v článku <a href="https://www.zdenekmatuska.cz/proc-se-lisi-cisla/" class="om-text-link">proč Meta, Google Ads a GA4 ukazují jiná čísla</a>.</p>
+    <h3>DPH v hodnotě nákupu</h3>
+    <p>Před prvním výpočtem si ověřte, jestli e-shop posílá do Pixelu a do GA4 hodnotu objednávky s DPH, nebo bez. U Upgates, Shoptetu i WooCommerce se to liší podle nastavení měřicího kódu. Když Meta ukazuje ROAS 6,05 z hodnoty s DPH 21 %, bez DPH je to 5. Rozdíl 21 % rozhoduje o tom, jestli kampaň vydělává.</p>
+
+    <h2 id="mer">MER: celkové PNO za celý marketing</h2>
+    <p>MER (marketing efficiency ratio) je ROAS za celý e-shop: všechny tržby děleno všemi náklady na marketing. Obrácená hodnota je celkové PNO.</p>
+    <p><strong>MER = celkové tržby e-shopu bez DPH ÷ celkové náklady na marketing</strong></p>
+    <p>Na rozdíl od ROAS v Metě nepotřebujete atribuci. Bere všechny objednávky, včetně těch, které přišly z vyhledávání, e-mailu nebo doporučení. Do nákladů dejte všechno: Metu, Google Ads, srovnávače, affiliate provize, e-mailový nástroj, externí správu. Když přidáte nový kanál a MER se nehne, nový kanál pravděpodobně jen přebírá objednávky, které byste měli tak jako tak.</p>
+    <p>Příklad: e-shop má za měsíc tržby 400 000 Kč bez DPH. Na Metu dal 40 000 Kč, na Google Ads 25 000 Kč, za nástroje a externí správu 15 000 Kč. Celkem 80 000 Kč. MER je 5, celkové PNO 20 %. Meta přitom ve svém přehledu může ukazovat ROAS 7 a Google Ads ROAS 6. Součet tržeb, které si systémy připisují, bývá vyšší než skutečné tržby e-shopu, protože si oba připíšou stejnou objednávku.</p>
+    <p>U klientů sleduju obojí. ROAS v reklamním systému k rozhodování uvnitř kanálu (která reklama, která sada), MER a celkové PNO k rozhodování o celém rozpočtu. Právě takhle se marketing řídí, když ho vede jeden člověk za celek, třeba <a href="https://www.zdenekmatuska.cz/externi-cmo/" class="om-text-link">externí CMO</a>, a ne každá agentura zvlášť za svůj kanál.</p>
+
+    <h2 id="proc-roas-klame">Proč samotný ROAS klame</h2>
+    <p>Samotný ROAS klame, protože počítá s tržbami a nevidí marži, vratky, nové zákazníky ani zpožděné nákupy. Čtyři situace, kdy vysoký ROAS neznamená zisk:</p>
+    <h3>Noví a vracející se zákazníci</h3>
+    <p>Kampaň, která cílí na lidi, kteří už u vás nakoupili, má skoro vždy vysoký ROAS. Tihle lidé by ale často nakoupili i bez reklamy, třeba po newsletteru. Kampaň na nové zákazníky má ROAS nižší, ale přivádí lidi, kteří by jinak nepřišli. Kdo řídí rozpočet jen podle ROAS, postupně přelije peníze do retargetingu a e-shop přestane růst.</p>
+    <p>Google s tím počítá: v Google Ads můžete nastavit cíl získávání nových zákazníků. Režim Hodnota nového zákazníka zvyšuje nabídky u nových zákazníků oproti stávajícím, režim Pouze noví zákazníci nabízí výhradně na nové. V e-shopu si proto sledujte podíl nových zákazníků v objednávkách z reklamy. U vinařství Skoupil jsme měli 6,4× víc nových zákazníků a 2,1× vyšší návratnost reklamy, u Kosíka byla návratnost reklamy 2,5× vyšší. Obojí jsem ale vyhodnocoval proti objednávkám v e-shopu, ne jen podle Ads Manageru.</p>
+    <h3>Rozdílné marže produktů</h3>
+    <p>ROAS 4 na produktu s marží 60 % je výborný. ROAS 4 na produktu s marží 20 % je ztráta. Když v jedné kampani prodáváte obojí, celkový ROAS vám neřekne, kolik jste vydělali. Pokud se marže v sortimentu hodně liší, rozdělte produkty do skupin podle marže a každé skupině dejte vlastní cílové PNO. Případně posílejte jako hodnotu konverze rovnou marži místo tržby. Pak vám systém ukazuje návratnost z hrubého zisku.</p>
+    <h3>Slevy, vratky a storna</h3>
+    <p>Reklamní systém zapíše nákup ve chvíli objednávky. Neví, že zákazník zboží vrátil nebo objednávku stornoval. V kategoriích s vysokým podílem vratek, typicky oblečení a boty, je ROAS v systému vyšší, než kolik peněz reálně zůstane.</p>
+    <h3>Krátké okno a dlouhé rozhodování</h3>
+    <p>U dražšího zboží se lidé rozhodují dny až týdny. ROAS za posledních pár dní pak kampaň podhodnocuje. Hodnoťte delší období a nová čísla porovnávejte se stejně dlouhým obdobím předtím.</p>
+
+    <h2 id="priklady">Příklady výpočtu</h2>
+    <p>Stejné PNO může u jednoho e-shopu znamenat zisk a u druhého ztrátu, rozhoduje marže a náklady na doručení. Následující příklady jsou ilustrativní výpočty s modelovými čísly, ne data konkrétních e-shopů.</p>
+    <h3>E-shop s vínem</h3>
+    <p>Kampaň za měsíc přinesla tržby 150 000 Kč bez DPH, útrata byla 30 000 Kč. PNO 20 %, ROAS 5. Hrubá marže 35 %, doprava a balení stojí 8 % tržeb. Hraniční PNO je 35 − 8 = 27 %, hraniční ROAS 3,70.</p>
+    <ol class="om-steps">
+      <li><span class="om-steps-t">Krok 1</span><strong>Hrubý zisk:</strong> 150 000 × 35 % = 52 500 Kč.</li>
+      <li><span class="om-steps-t">Krok 2</span><strong>Po dopravě a balení:</strong> 52 500 − 12 000 = 40 500 Kč.</li>
+      <li><span class="om-steps-t">Krok 3</span><strong>Po reklamě:</strong> 40 500 − 30 000 = 10 500 Kč.</li>
+    </ol>
+    <p>Kampaň vydělává, ale rezerva je 7 procentních bodů. Pokud by PNO stouplo na 27 %, zůstane nula. Víc o specifikách vinařství najdete v článku o <a href="https://www.zdenekmatuska.cz/meta-reklama-pro-vinarstvi/" class="om-text-link">reklamě na Facebooku pro vinařství</a>.</p>
+    <h3>E-shop s doplňky stravy</h3>
+    <p>Tržby z reklamy 80 000 Kč bez DPH, útrata 36 000 Kč. PNO 45 %, ROAS 2,22. Na první pohled vysoké PNO. Hrubá marže je ale 60 %, náklady na doručení 10 %, takže hraniční PNO je 50 %.</p>
+    <p>Hrubý zisk 48 000 Kč, po doručení 40 000 Kč, po reklamě 4 000 Kč. Kampaň vydělává, ale málo. Tady rozhoduje, kolik z objednávek byli noví zákazníci a jestli nakoupí znovu. Pokud ano, dává smysl kampaň držet. Pokud jde hlavně o stávající zákazníky, peníze jsou lépe v e-mailu.</p>
+    <h3>Meta říká 6, e-shop říká něco jiného</h3>
+    <p>Meta hlásí za měsíc hodnotu nákupů 121 000 Kč při útratě 20 000 Kč, ROAS 6,05. E-shop posílá ceny s DPH, takže bez DPH je to 100 000 Kč a ROAS 5. V GA4 je kampaním z Mety připsáno 70 000 Kč, ROAS 3,5. Které číslo platí, z reklamních systémů nezjistíte. Podívejte se na MER: když po zapnutí kampaně stouply celkové tržby e-shopu výrazně víc než útrata, kampaň funguje, i když ji GA4 podhodnocuje.</p>
+
+    <h2 id="chyby">Nejčastější chyby při výpočtu PNO a ROAS</h2>
+    <p>Nejčastější chyby při práci s PNO a ROAS vedou k tomu, že kampaň vypadá ziskově, i když prodělává:</p>
+    <ul>
+      <li><strong>PNO z tržeb s DPH.</strong> Kampaň vypadá lépe, než je. Počítejte vždy bez DPH.</li>
+      <li><strong>Přirážka místo marže.</strong> Hraniční PNO pak vyjde vyšší, než je, a kampaň prodělává, i když podle tabulky vypadá v pořádku.</li>
+      <li><strong>Marže bez dopravy a plateb.</strong> Doprava zdarma umí snížit hraniční PNO o několik procentních bodů.</li>
+      <li><strong>Jeden cíl pro celý sortiment.</strong> Produkty s nízkou marží pak jedou se ztrátou a zakrývají je produkty s vysokou marží.</li>
+      <li><strong>Sčítání tržeb z různých systémů.</strong> Meta i Google si připíšou stejnou objednávku. Součet je vyšší než realita.</li>
+      <li><strong>Rozhodování podle posledních dvou dní.</strong> Data nejsou zralá, část nákupů ještě nedorazila.</li>
+      <li><strong>Vypínání reklam jen kvůli stáří.</strong> Pokud reklama drží PNO pod cílem, nechte ji běžet a nové kreativy přidávejte vedle ní.</li>
+      <li><strong>Honba za ROAS na úkor objemu.</strong> Malá kampaň s ROAS 10 může vydělat méně než velká s ROAS 4.</li>
+    </ul>
+    <p>Pokud chcete, aby vaše kampaně na Facebooku a Instagramu někdo hlídal přesně podle těchhle čísel, podívejte se na <a href="https://www.zdenekmatuska.cz/sprava-reklam-na-facebooku/" class="om-text-link">správu reklam na Facebooku</a>.</p>
+
+    <h2 id="caste-otazky">Časté otázky</h2>
+    <p><strong>Co znamená zkratka PNO?</strong> Podíl nákladů na obratu. Říká, kolik procent tržeb bez DPH tvoří náklady na reklamu. Počítá se jako náklady ÷ tržby × 100 %.</p>
+    <p><strong>Jaké PNO je dobré?</strong> Takové, které je pod vaší hraniční hodnotou, tedy pod hrubou marží po odečtení dopravy, plateb a vratek. Jedno číslo pro všechny e-shopy neexistuje. Při marži 25 % je PNO 20 % na hraně, při marži 60 % je pohodlné.</p>
+    <p><strong>Jak převést ROAS na PNO?</strong> Vydělte 100 hodnotou ROAS. ROAS 4 je PNO 25 %, ROAS 8 je PNO 12,5 %.</p>
+    <p><strong>Je ROAS 400 % totéž co ROAS 4?</strong> Ano. Google Ads pracuje s procenty, Meta s poměrem. Obojí znamená 4 Kč tržeb na 1 Kč útraty.</p>
+    <p><strong>Jaký je rozdíl mezi ROAS a ROI?</strong> ROAS počítá s tržbami, ROI se ziskem. ROI odečítá od tržeb i náklady na zboží a další výdaje, takže ukazuje, jestli reklama vydělala.</p>
+    <p><strong>Proč mám v Metě vyšší ROAS než v GA4?</strong> Meta počítá i nákupy po zobrazení reklamy a má vlastní atribuční okno. GA4 dělí zásluhu mezi všechny kanály a zobrazení na Facebooku nevidí.</p>
+    <p><strong>Mám do PNO počítat i odměnu agentury?</strong> Pro hodnocení kampaně stačí útrata v systému. Pro celkové PNO a MER odměnu přičtěte, jinak vám ze zisku chybí.</p>
+
+    <h2 id="shrnuti">Shrnutí</h2>
+    <p>PNO = náklady na reklamu ÷ tržby bez DPH × 100 %, ROAS = tržby ÷ náklady a jedno je převrácená hodnota druhého. Hraniční PNO je vaše hrubá marže po odečtení dopravy, plateb a vratek, cílové PNO nastavte pod ní. ROAS z Mety a GA4 kontrolujte proti objednávkám v e-shopu a o rozpočtu rozhodujte podle celkového PNO za celý marketing. Pokud chcete, abych vám tohle nastavil a hlídal, podívejte se na <a href="https://www.zdenekmatuska.cz/online-marketing-breclav/" class="om-text-link">online marketing na míru</a> nebo mi rovnou <a href="https://www.zdenekmatuska.cz/kontakt/" class="om-text-link">napište</a>.</p>
+
+    <div class="c276">
+      <h3 class="c277">Zdroje</h3>
+      <ul>
+        <li><a href="https://support.google.com/google-ads/answer/6268637?hl=en" rel="noopener">Google Ads Help: About Target ROAS bidding</a></li>
+        <li><a href="https://support.google.com/google-ads/answer/12080169?hl=en" rel="noopener">Google Ads Help: About customer lifecycle goals</a></li>
+        <li><a href="https://support.google.com/analytics/answer/10597962?hl=en" rel="noopener">Google Analytics Help: Select attribution settings</a></li>
+        <li><a href="https://support.google.com/analytics/answer/9756891?hl=en" rel="noopener">Google Analytics Help: Dimensions and metrics (default channel group)</a></li>
+        <li><a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules/guides/roas-ad-rules" rel="noopener">Meta for Developers: ROAS ad rules</a></li>
+        <li><a href="https://www.shopify.com/blog/roas-formula" rel="noopener">Shopify: ROAS formula</a></li>
+        <li>Vlastní praxe ze správy Meta reklam e-shopů a vlastního e-shopu Zenko.cz</li>
+      </ul>
+    </div>
+    <div class="c278">
+      <img loading="lazy" decoding="async" src="/images/zdenek.webp" width="650" height="650" alt="Zdeněk Matuška" class="c279">
+      <div class="c280">
+        <div class="c179">O autorovi</div>
+        <div class="c281">Zdeněk Matuška</div>
+        <p class="c282">Marketingový stratég z Břeclavi. Spravuju Meta reklamy pro e-shopy, mimo jiné vinařství Kosík a Skoupil, a na vlastním e-shopu Zenko.cz platím reklamu ze svého. Výsledky kampaní vždy kontroluju proti objednávkám v e-shopu.</p>
+        <div class="c283">
+          <a href="https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/" rel="noopener">LinkedIn ↗</a>
+          <a href="mailto:jsem@zdenekmatuska.cz">jsem@zdenekmatuska.cz</a>
+          <a href="tel:+420737462274">+420 737 462 274</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="c70">
+    <h2 class="c204">Mohlo by vás zajímat</h2>
+    <div class="c205">
+      <a href="https://www.zdenekmatuska.cz/vypocet-marze/" class="c206">
+        <div class="c94">Článek</div>
+        <div class="c207">Marže: výpočet, vzorec a kalkulačka pro e-shop</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+      <a href="https://www.zdenekmatuska.cz/proc-se-lisi-cisla/" class="c206">
+        <div class="c94">Článek</div>
+        <div class="c207">Proč Meta, Google Ads a GA4 ukazují jiná čísla</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+      <a href="https://www.zdenekmatuska.cz/online-marketing-breclav/" class="c206">
+        <div class="c94">Služba</div>
+        <div class="c207">Online marketing Břeclav: správa marketingu</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="c221">
+    <div class="c97">
+      <h2 class="c223">Nevíte, jestli vaše reklama vydělává?</h2>
+      <p class="c284">Pošlete mi tržby, útratu za reklamu a marži za poslední tři měsíce. Spočítám hraniční PNO, porovnám čísla z reklamních systémů s e-shopem a řeknu vám, kde peníze utíkají.</p>
+      <a href="https://www.zdenekmatuska.cz/kontakt/" class="c100">Napsat Zdeňkovi</a>
+    </div>
+  </section>
+
+  </main>
+  <footer class="c103">
+    <div class="c61">
+      <div class="c104">
+        <div class="c105">
+          <img loading="lazy" decoding="async" src="/images/logo-matuska.svg" width="258" height="52" alt="Zdeněk Matuška" class="c106">
+          <p class="c107">Marketingová strategie, affiliate a weby, které vydělávají.</p>
+        </div>
+        <div>
+          <h2 class="c108">Služby</h2>
+          <div class="c109">
+            <a href="https://www.zdenekmatuska.cz/affiliate-manazer/" class="c102">Affiliate manažer</a>
+            <a href="https://www.zdenekmatuska.cz/#sluzby" class="c102">Kompletní správa marketingu</a>
+            <a href="https://www.zdenekmatuska.cz/sprava-reklam-na-facebooku/" class="c102">Správa reklam na Facebooku</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-breclav/" class="c102">Tvorba webů</a>
+            <a href="https://www.zdenekmatuska.cz/#sluzby" class="c102">Audit marketingu a webu</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="c108">Blog a lokální služby</h2>
+          <div class="c109">
+            <a href="https://www.zdenekmatuska.cz/blog/" class="c102">Nejnovější články</a>
+            <a href="https://www.zdenekmatuska.cz/online-marketing-breclav/" class="c102">Online marketing Břeclav</a>
+            <a href="https://www.zdenekmatuska.cz/online-marketing-hodonin/" class="c102">Online marketing Hodonín</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-breclav/" class="c102">Tvorba webových stránek Břeclav</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-hodonin/" class="c102">Tvorba webových stránek Hodonín</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="c108">Kontakt</h2>
+          <div class="c109">
+            <a href="mailto:jsem@zdenekmatuska.cz" class="c102">jsem@zdenekmatuska.cz</a>
+            <a href="tel:+420737462274" class="c102">+420 737 462 274</a>
+            <a href="https://www.zdenekmatuska.cz/kontakt/" class="c102">Kontakt</a>
+            <a href="https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/" rel="noopener" class="c102">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="c110">© 2026 Zdeněk Matuška</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facebook Pixel a Conversions API: nastavení e-shopu (2027)</title>
+<meta name="description" content="Facebook (Meta) Pixel měří v prohlížeči, Conversions API ze serveru. Jak je propojit přes event_id, které události e-shop potřebuje a jak zvednout EMQ.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.zdenekmatuska.cz/meta-pixel-conversions-api/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Zdeněk Matuška">
+<meta property="og:title" content="Facebook Pixel a Conversions API: nastavení e-shopu (2027)">
+<meta property="og:description" content="Facebook (Meta) Pixel měří v prohlížeči, Conversions API ze serveru. Jak je propojit přes event_id, které události e-shop potřebuje a jak zvednout EMQ.">
+<meta property="og:url" content="https://www.zdenekmatuska.cz/meta-pixel-conversions-api/">
+<meta property="og:image" content="https://www.zdenekmatuska.cz/images/meta-pixel-conversions-api.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.zdenekmatuska.cz/images/meta-pixel-conversions-api.jpg">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-700-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=20261210a">
+<script src="/script.js" defer></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Meta Pixel a Conversions API v praxi: kvalita párování (EMQ) a server-side měření", "description": "Facebook (Meta) Pixel měří v prohlížeči, Conversions API ze serveru. Jak je propojit přes event_id, které události e-shop potřebuje a jak zvednout EMQ.", "image": "https://www.zdenekmatuska.cz/images/meta-pixel-conversions-api.jpg", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "cs-CZ", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.zdenekmatuska.cz/meta-pixel-conversions-api/"}, "author": {"@id": "https://www.zdenekmatuska.cz/#zdenek"}, "publisher": {"@id": "https://www.zdenekmatuska.cz/#zdenek"}}, {"@type": "Person", "@id": "https://www.zdenekmatuska.cz/#zdenek", "name": "Zdeněk Matuška", "jobTitle": "Marketingový stratég a affiliate manažer", "url": "https://www.zdenekmatuska.cz/", "email": "jsem@zdenekmatuska.cz", "telephone": "+420737462274", "image": "https://www.zdenekmatuska.cz/images/zdenek.webp", "knowsAbout": ["affiliate marketing", "výkonnostní marketing", "e-mail marketing", "Meta Ads"], "sameAs": ["https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domů", "item": "https://www.zdenekmatuska.cz/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.zdenekmatuska.cz/blog/"}, {"@type": "ListItem", "position": 3, "name": "Meta Pixel a Conversions API v praxi: kvalita párování (EMQ) a server-side měření", "item": "https://www.zdenekmatuska.cz/meta-pixel-conversions-api/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Je Facebook Pixel totéž co Meta Pixel?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Jde o stejný nástroj, jen se po přejmenování firmy na Meta změnil název."}}, {"@type": "Question", "name": "Stačí mi samotné Conversions API bez Pixelu?", "acceptedAnswer": {"@type": "Answer", "text": "Meta doporučuje používat obojí a posílat stejné události oběma cestami. Pixel zachytí i chování, o kterém server neví."}}, {"@type": "Question", "name": "Jaké EMQ je dobré?", "acceptedAnswer": {"@type": "Answer", "text": "Na stupnici 0–10 znamená vyšší skóre lepší párování. Sledujte hlavně nákup a to, jestli po změnách na webu neklesá. U Zenka se Purchase drží mezi 6,1 a 6,4."}}, {"@type": "Question", "name": "Musí se e-mail a telefon hashovat ručně?", "acceptedAnswer": {"@type": "Answer", "text": "Pokud posíláte data přes vlastní vývoj, ano, SHA-256 po normalizaci. Integrace platforem a šablony pro server-side GTM to obvykle dělají za vás. Ověřte si to v Test Events."}}, {"@type": "Question", "name": "Proč mám v Metě víc nákupů než objednávek?", "acceptedAnswer": {"@type": "Answer", "text": "Nejčastěji kvůli nefunkční deduplikaci nebo proto, že se Purchase spouští při každém obnovení děkovací stránky. Zkontrolujte event_id a spouštěč."}}, {"@type": "Question", "name": "Obejde server-side měření souhlas s cookies?", "acceptedAnswer": {"@type": "Answer", "text": "Nemělo by. Pracuje se stejnými cookies a osobními údaji, takže potřebujete stejný právní základ jako u Pixelu v prohlížeči."}}]}]}
+</script>
+</head>
+<body>
+<a href="#obsah" class="om-skip">Přeskočit na obsah</a>
+<div class="c1">
+
+  <nav class="c2 om-nav" aria-label="Hlavní navigace">
+    <div class="c3">
+      <a href="https://www.zdenekmatuska.cz/" class="c4">
+        <img src="/images/logo-matuska.svg" width="258" height="52" alt="Zdeněk Matuška" class="c266">
+      </a>
+      <button type="button" class="om-nav-toggle" aria-label="Otevřít menu" aria-expanded="false" aria-controls="om-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      <div class="c111 om-nav-links" id="om-menu">
+        <a href="https://www.zdenekmatuska.cz/affiliate-manazer/" class="c7">Affiliate manažer</a>
+        <a href="https://www.zdenekmatuska.cz/#sluzby" class="c7">Služby</a>
+        <a href="https://www.zdenekmatuska.cz/#reference" class="c7">Reference</a>
+        <a href="https://www.zdenekmatuska.cz/blog/" class="c112" aria-current="page">Blog</a>
+        <a href="https://www.zdenekmatuska.cz/kontakt/" class="c7">Kontakt</a>
+      </div>
+      <a href="https://www.zdenekmatuska.cz/kontakt/" class="c128">Napište mi</a>
+    </div>
+  </nav>
+
+  <main id="obsah">
+
+  <article class="om-article c267">
+    <div class="c268">
+      <a href="https://www.zdenekmatuska.cz/" class="c130">Domů</a> › <a href="https://www.zdenekmatuska.cz/blog/" class="c130">Blog</a> › <span class="c7">Meta Pixel a Conversions API</span>
+    </div>
+
+    <div class="c269">Měření</div>
+    <h1 class="c270">Meta Pixel a Conversions API v praxi: kvalita párování (EMQ) a server-side měření</h1>
+    <div class="c271">Zdeněk Matuška · 10. 12. 2026 · 9 minut čtení</div>
+
+    <img fetchpriority="high" decoding="async" src="/images/meta-pixel-conversions-api.webp" width="1600" height="900" alt="Meta Pixel a Conversions API: události e-shopu v Events Manageru" class="c272">
+
+    <details class="om-toc">
+      <summary>Obsah článku <span class="om-plus" aria-hidden="true">+</span></summary>
+      <ol>
+        <li><a href="#pixel-a-capi">Co je Meta Pixel a co Conversions API</a></li>
+        <li><a href="#proc-oba">Proč potřebujete obojí</a></li>
+        <li><a href="#deduplikace">Deduplikace přes event_id</a></li>
+        <li><a href="#udalosti">Které události e-shop potřebuje</a></li>
+        <li><a href="#emq">Event Match Quality: co to je a jak ho zvednout</a></li>
+        <li><a href="#nasazeni">Tři způsoby nasazení</a></li>
+        <li><a href="#souhlas">Souhlas s cookies a GDPR</a></li>
+        <li><a href="#testovani">Jak otestovat v Events Manageru</a></li>
+        <li><a href="#kontrolni-seznam">Kontrolní seznam</a></li>
+        <li><a href="#caste-otazky">Časté otázky</a></li>
+        <li><a href="#shrnuti">Shrnutí</a></li>
+      </ol>
+    </details>
+<p><strong>Meta Pixel (dříve Facebook Pixel) je kód v prohlížeči, který posílá Metě, co lidé na webu dělají. Conversions API posílá stejné události ze serveru. Meta doporučuje používat obojí najednou a duplicity odstranit přes shodné event_id, aby se nákupy nepočítaly dvakrát a reklama měla na čem se učit.</strong> Kvalitu dat pak ukazuje skóre Event Match Quality (EMQ) od 0 do 10.</p>
+    <p>Na vlastním e-shopu Zenko.cz mám Pixel a Conversions API nasazené přes Stape, tedy server-side Google Tag Manager. Kvalita párování u nákupu se tam drží mezi 6,1 a 6,4 z 10. Bez spolehlivého měření nemá smysl ladit kampaně, jak popisuju v průvodci <a href="https://www.zdenekmatuska.cz/meta-reklama-pro-eshop/" class="om-text-link">Meta reklama pro e-shop</a>. Tady je praktický postup nastavení a testování.</p>
+
+    <h2 id="pixel-a-capi">Co je Meta Pixel a co Conversions API</h2>
+    <p>Pixel je javascript, který se načte v prohlížeči návštěvníka. Když člověk otevře produkt nebo vloží zboží do košíku, prohlížeč pošle událost přímo Metě. Nasazení je jednoduché, ale funguje jen tehdy, když se skript v prohlížeči spustí.</p>
+    <p>Conversions API (zkráceně CAPI) je rozhraní, přes které posílá události váš server nebo server, který si pro to pronajmete. Data nemusí přijít jen z webu, ale i z aplikace, CRM nebo z offline prodeje.</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th></th><th>Meta Pixel</th><th>Conversions API</th></tr></thead>
+        <tbody>
+          <tr><td>Odkud se událost posílá</td><td>Z prohlížeče návštěvníka</td><td>Ze serveru (e-shop, server-side GTM, partner)</td></tr>
+          <tr><td>Nasazení</td><td>Kód na webu nebo tag v GTM</td><td>Integrace platformy, server-side GTM, nebo vlastní vývoj</td></tr>
+          <tr><td>Co ho ohrozí</td><td>Výpadek sítě, chyba při načtení stránky, blokování skriptů</td><td>Špatné nastavení serveru, chybějící údaje o zákazníkovi</td></tr>
+          <tr><td>Události mimo web</td><td>Ne</td><td>Ano (CRM, offline prodej)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="proc-oba">Proč potřebujete obojí</h2>
+    <p>Meta doporučuje používat Conversions API navíc k Pixelu a posílat stejné události oběma cestami, protože serverem dorazí události, které Pixel ztratí kvůli výpadku připojení nebo chybě při načítání stránky.</p>
+    <p>Část lidí navíc používá blokátor reklam, který skript Pixelu nepustí, a část odmítne cookies. Server pomůže tam, kde prohlížeč selže technicky, souhlas ale nenahradí. Kolik dat vám chybí, zjistíte porovnáním nákupů v Metě s objednávkami v e-shopu. Proč se čísla mezi nástroji rozcházejí i při dobrém nastavení, rozebírám v článku <a href="https://www.zdenekmatuska.cz/proc-se-lisi-cisla/" class="om-text-link">proč Meta, Google Ads a GA4 ukazují jiná čísla</a>.</p>
+    <p>Druhý důvod je kvalita dat. Server zná e-mail a telefon z objednávky, takže Meta přiřadí víc nákupů k lidem, kteří viděli reklamu.</p>
+
+    <h2 id="deduplikace">Deduplikace přes event_id</h2>
+    <p>Když posíláte nákup z prohlížeče i ze serveru, Meta dostane dvě zprávy o jedné objednávce. Pozná to podle dvou údajů: názvu události a jejího ID. V Pixelu se jmenují <code>event</code> a <code>eventID</code>, v Conversions API <code>event_name</code> a <code>event_id</code>. Musí se shodovat přesně.</p>
+<pre><code>// Pixel v prohlížeči
+fbq('track', 'Purchase', {value: 1290, currency: 'CZK'}, {eventID: 'purchase-200374'});
+
+// Conversions API ze serveru
+"event_name": "Purchase",
+"event_id": "purchase-200374"</code></pre>
+    <p>Pravidla podle dokumentace Meta:</p>
+    <ul>
+      <li>Deduplikace funguje, jen když druhá událost dorazí do 48 hodin od první se stejným event_id.</li>
+      <li>Pokud jsou obě verze v podstatě stejné, Meta si obvykle nechá tu, která přišla dřív.</li>
+      <li>Náhradní metoda přes <code>fbp</code> nebo <code>external_id</code> funguje jen v pořadí prohlížeč, pak server. Když dvě stejné události přijdou ze stejného zdroje, nesloučí je.</li>
+    </ul>
+    <p>U nákupu se do event_id hodí číslo objednávky s předponou. U ostatních událostí se ID vygeneruje při akci na webu a pošle se i na server. Častá chyba: Pixel posílá event_id, server ne, nebo každý jiné. Events Manager pak hlásí nákupy dvakrát a návratnost reklamy vypadá líp, než je.</p>
+
+    <h2 id="udalosti">Které události e-shop potřebuje</h2>
+    <p>Běžnému e-shopu stačí pět událostí. Odpovídají krokům z analytiky, takže když máte hotové nákupy v <a href="https://www.zdenekmatuska.cz/ga4/" class="om-text-link">GA4 pro e-shop</a>, data do dataLayeru už máte připravená.</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th>Událost</th><th>Kdy se posílá</th><th>Parametry</th></tr></thead>
+        <tbody>
+          <tr><td>PageView</td><td>Každé zobrazení stránky</td><td>Bez parametrů</td></tr>
+          <tr><td>ViewContent</td><td>Detail produktu</td><td>content_ids, content_type, value, currency</td></tr>
+          <tr><td>AddToCart</td><td>Vložení do košíku</td><td>content_ids nebo contents, value, currency</td></tr>
+          <tr><td>InitiateCheckout</td><td>Vstup do pokladny</td><td>contents, num_items, value, currency</td></tr>
+          <tr><td>Purchase</td><td>Stránka po dokončení objednávky</td><td><strong>value a currency povinně</strong>, contents nebo content_ids</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Podle referenční dokumentace Pixelu jsou u Purchase povinné <code>value</code> a <code>currency</code>. Pokud používáte katalogové reklamy Advantage+, musíte posílat i <code>contents</code> nebo <code>content_ids</code>, a ta ID musí sedět s ID v produktovém feedu. Vyplňujte i <code>content_type</code>. Bez něj Meta spáruje událost se všemi položkami se stejným ID bez ohledu na typ.</p>
+    <p>U hodnoty nákupu si určete jedno pravidlo a držte ho všude: s DPH, nebo bez, s dopravou, nebo bez. Jinak se vám rozjede návratnost reklamy proti tomu, co vidíte v účetnictví.</p>
+
+    <h2 id="emq">Event Match Quality: co to je a jak ho zvednout</h2>
+    <p>Event Match Quality je skóre od 0 do 10, které Meta ukazuje v Events Manageru u serverových událostí. Říká, jak dobře údaje o zákazníkovi pomohou spárovat událost s účtem na Facebooku nebo Instagramu. Meta uvádí, že je zatím dostupné jen pro webové události.</p>
+    <p>Čím víc správných údajů pošlete, tím víc nákupů Meta přiřadí ke konkrétním lidem. Dokumentace jako údaje s vysokou hodnotou jmenuje e-mail, IP adresu, jméno a telefon. Kompletní seznam:</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th>Parametr</th><th>Co obsahuje</th><th>Hashovat SHA-256</th></tr></thead>
+        <tbody>
+          <tr><td>em</td><td>E-mail, bez mezer na krajích, malými písmeny</td><td>Ano</td></tr>
+          <tr><td>ph</td><td>Telefon jen číslice, vždy s předvolbou (420…)</td><td>Ano</td></tr>
+          <tr><td>fn, ln</td><td>Jméno a příjmení, malými písmeny</td><td>Ano</td></tr>
+          <tr><td>ct, zp, country</td><td>Město, PSČ bez mezer, země jako cz</td><td>Ano</td></tr>
+          <tr><td>external_id</td><td>Vaše ID zákazníka</td><td>Doporučeno</td></tr>
+          <tr><td>client_ip_address</td><td>IP adresa</td><td>Nikdy</td></tr>
+          <tr><td>client_user_agent</td><td>Prohlížeč, u webových událostí povinný</td><td>Ne</td></tr>
+          <tr><td>fbc, fbp</td><td>ID kliknutí a ID prohlížeče z cookies Meta</td><td>Ne</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Dvě chyby z praxe. Telefon bez předvolby Meta pro párování nepoužije, a české e-shopy ho často ukládají jako 777 123 456. A e-mail s velkými písmeny dá po zahashování jiný řetězec než stejný e-mail malými, takže se nespáruje.</p>
+    <h3>Co čekat u jednotlivých událostí</h3>
+    <p>U nákupu znáte e-mail, telefon, jméno i adresu, takže tam má skóre nejvyšší strop. U PageView a ViewContent máte většinou jen IP, prohlížeč a cookies fbp a fbc, takže skóre bude nižší. Nesrovnávejte proto nákup se zobrazením stránky, sledujte, jestli EMQ nákupu nekleslo po úpravě webu nebo pokladny. U Zenka hlídám právě Purchase a pokles beru jako signál, že se někde přestal posílat některý údaj.</p>
+    <p>Když reklama přestane přinášet objednávky, začněte kontrolou měření. Další kroky popisuju v článku <a href="https://www.zdenekmatuska.cz/proc-meta-reklama-nefunguje/" class="om-text-link">proč Meta reklama nefunguje</a>.</p>
+
+    <h2 id="nasazeni">Tři způsoby nasazení</h2>
+    <h3>Integrace vaší platformy</h3>
+    <p>Řada e-shopových platforem a pluginů pro WooCommerce umí Pixel i Conversions API zapnout v administraci. Je to nejrychlejší cesta. V Test Events si ale ověřte, jestli serverem jde všech pět událostí, nebo jen nákup, a jestli integrace posílá event_id a e-mail s telefonem.</p>
+    <h3>Server-side GTM (například Stape)</h3>
+    <p>Server-side Google Tag Manager je kontejner GTM, který neběží v prohlížeči, ale na serveru pod vaší kontrolou. Prohlížeč pošle data na váš server a vy rozhodnete, co z něj odejde dál. Server můžete provozovat ve vlastním Google Cloudu, nebo si ho pronajmout u hostingu jako Stape.</p>
+    <p>Tuhle cestu používám na Zenku. Jedna sada dat z webu krmí Metu i další nástroje. Se zapnutými logy odchozích požadavků se u konkrétní objednávky dá dohledat, co odešlo do Mety a co odpověděla. Nevýhoda: nastavení chce člověka, který rozumí GTM, a server se platí měsíčně.</p>
+    <h3>Partnerská integrace nebo vlastní vývoj</h3>
+    <p>Pokud už Pixel máte, Meta nabízí v Events Manageru nastavení Conversions API pro webové události na pár kliknutí bez kódu. Vlastní napojení dělá programátor: přístupový token se generuje v nastavení Pixelu v Events Manageru a podle Meta nepotřebuje schvalování aplikace.</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th></th><th>Integrace platformy</th><th>Server-side GTM</th><th>Vlastní vývoj</th></tr></thead>
+        <tbody>
+          <tr><td>Rychlost nasazení</td><td>Nejrychlejší</td><td>Střední</td><td>Nejpomalejší</td></tr>
+          <tr><td>Kontrola nad daty</td><td>Jen co nabídne platforma</td><td>Plná</td><td>Plná</td></tr>
+          <tr><td>Průběžné náklady</td><td>Obvykle žádné</td><td>Server měsíčně</td><td>Údržba vývojářem</td></tr>
+          <tr><td>Kdy volit</td><td>Menší e-shop, jedna reklamní platforma</td><td>Víc reklamních platforem, chcete vidět logy</td><td>Vlastní e-shopové řešení</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="souhlas">Souhlas s cookies a GDPR</h2>
+    <p>Směrnice o soukromí v elektronických komunikacích v článku 5 odst. 3 říká, že ukládat informace do zařízení uživatele nebo je z něj číst lze jen s jeho souhlasem, po jasné informaci o účelu. Výjimkou je to, co je nezbytné pro přenos komunikace nebo pro službu, o kterou si uživatel výslovně řekl. Cookies Pixelu pro reklamu mezi výjimky nepatří.</p>
+    <p>Pixel má pro souhlas vlastní přepínač. Před inicializací se zavolá <code>fbq('consent', 'revoke')</code> a teprve po souhlasu <code>fbq('consent', 'grant')</code>. Pokud souhlas řídíte přes cookie lištu a GTM, stačí, aby se tag Pixelu spustil až po souhlasu.</p>
+    <p>Server-side měření souhlas neobchází. Pořád čtete cookies fbp a fbc a posíláte osobní údaje z objednávky. Hashování není anonymizace, Meta hash páruje právě proto, aby poznala konkrétního člověka. Serverová cesta má proto respektovat stejný souhlas jako prohlížeč a v zásadách zpracování osobních údajů má být uvedeno předávání dat Metě. Konkrétní znění si nechte zkontrolovat právníkem.</p>
+
+    <h2 id="testovani">Jak otestovat v Events Manageru</h2>
+    <ol class="om-steps">
+      <li><span class="om-steps-t">Krok 1</span><strong>Otevřete Test Events.</strong> V Events Manageru vyberte svůj Pixel a záložku Test Events. Zadejte adresu webu a projděte nákup jako zákazník až po dokončení objednávky.</li>
+      <li><span class="om-steps-t">Krok 2</span><strong>Otestujte server.</strong> Test Events vygeneruje testovací kód. Pošlete ho v parametru <code>test_event_code</code> a serverové události se objeví ve stejném okně. Testovací události Meta nezahazuje, počítají se do měření.</li>
+      <li><span class="om-steps-t">Krok 3</span><strong>Zkontrolujte deduplikaci.</strong> U testovacího nákupu porovnejte událost z prohlížeče a ze serveru. Název i event_id musí být stejné do písmene. Když se liší, Meta započítá nákup dvakrát.</li>
+      <li><span class="om-steps-t">Krok 4</span><strong>Zkontrolujte parametry.</strong> Rozklikněte Purchase a ověřte value, currency, contents a údaje o zákazníkovi. Měna musí odpovídat objednávce (CZK, EUR).</li>
+      <li><span class="om-steps-t">Krok 5</span><strong>Vypněte testovací kód.</strong> Meta výslovně píše, že ho máte z produkčních dat odstranit.</li>
+      <li><span class="om-steps-t">Krok 6</span><strong>Ověřte ostrá data.</strong> Podle Meta by se události měly v přehledu ukázat zhruba do 20 minut. V přehledu Pixelu u každé události uvidíte, jestli přišla z prohlížeče, ze serveru, nebo obojí.</li>
+      <li><span class="om-steps-t">Krok 7</span><strong>Za týden porovnejte s objednávkami.</strong> Počet nákupů v Events Manageru dejte vedle počtu objednávek v e-shopu za stejné dny. Shodu na kus nečekejte, velký rozdíl ale znamená chybu.</li>
+    </ol>
+    <p>Pozor na zpětné odesílání. Čas události (<code>event_time</code>) smí být nejvýš 7 dní starý. Když je v dávce byť jediná starší událost, Meta odmítne celý požadavek a nezpracuje z něj nic.</p>
+
+    <h2 id="kontrolni-seznam">Kontrolní seznam</h2>
+    <ul>
+      <li>Pixel i Conversions API posílají pět událostí do stejného Pixel ID, se shodným názvem a event_id.</li>
+      <li>Purchase má value a currency, content_ids sedí s produktovým feedem.</li>
+      <li>Serverové události nesou e-mail a telefon s předvolbou, normalizované a zahashované SHA-256. IP, user agent, fbp a fbc jdou bez hashování.</li>
+      <li>Pixel i server respektují souhlas z cookie lišty.</li>
+      <li>V Test Events jsou nákupy sloučené a testovací kód je z produkce odstraněný.</li>
+      <li>EMQ nákupu kontrolujete po každé změně pokladny nebo šablony.</li>
+      <li>Jednou za měsíc porovnáte nákupy v Metě s objednávkami v e-shopu.</li>
+    </ul>
+
+    <h2 id="caste-otazky">Časté otázky</h2>
+    <p><strong>Je Facebook Pixel totéž co Meta Pixel?</strong> Ano. Jde o stejný nástroj, jen se po přejmenování firmy na Meta změnil název.</p>
+    <p><strong>Stačí mi samotné Conversions API bez Pixelu?</strong> Meta doporučuje používat obojí a posílat stejné události oběma cestami. Pixel zachytí i chování, o kterém server neví.</p>
+    <p><strong>Jaké EMQ je dobré?</strong> Na stupnici 0–10 znamená vyšší skóre lepší párování. Sledujte hlavně nákup a to, jestli po změnách na webu neklesá. U Zenka se Purchase drží mezi 6,1 a 6,4.</p>
+    <p><strong>Musí se e-mail a telefon hashovat ručně?</strong> Pokud posíláte data přes vlastní vývoj, ano, SHA-256 po normalizaci. Integrace platforem a šablony pro server-side GTM to obvykle dělají za vás. Ověřte si to v Test Events.</p>
+    <p><strong>Proč mám v Metě víc nákupů než objednávek?</strong> Nejčastěji kvůli nefunkční deduplikaci nebo proto, že se Purchase spouští při každém obnovení děkovací stránky. Zkontrolujte event_id a spouštěč.</p>
+    <p><strong>Obejde server-side měření souhlas s cookies?</strong> Nemělo by. Pracuje se stejnými cookies a osobními údaji, takže potřebujete stejný právní základ jako u Pixelu v prohlížeči.</p>
+
+    <h2 id="shrnuti">Shrnutí</h2>
+    <p>Facebook Pixel a Conversions API patří k sobě. Posílejte stejných pět událostí oběma cestami se shodným event_id a ze serveru přidávejte zahashovaný e-mail a telefon. Nastavení otestujte v Test Events, hlídejte EMQ nákupu a data pravidelně porovnávejte s objednávkami. Pokud chcete, aby měření i kampaně hlídal někdo za vás, podívejte se na <a href="https://www.zdenekmatuska.cz/sprava-reklam-na-facebooku/" class="om-text-link">správu reklam na Facebooku</a>.</p>
+
+    <div class="c276">
+      <h3 class="c277">Zdroje</h3>
+      <ul>
+        <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api" rel="noopener">Meta for Developers: Conversions API</a></li>
+        <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices" rel="noopener">Meta for Developers: Best Practices for the Conversions API</a></li>
+        <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events" rel="noopener">Meta for Developers: Handling Duplicate Pixel and Conversions API Events</a></li>
+        <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters" rel="noopener">Meta for Developers: Customer Information Parameters</a></li>
+        <li><a href="https://developers.facebook.com/docs/meta-pixel/reference" rel="noopener">Meta for Developers: Meta Pixel Reference (standardní události)</a></li>
+        <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/using-the-api" rel="noopener">Meta for Developers: Using the Conversions API (Test Events, event_time)</a></li>
+        <li><a href="https://developers.facebook.com/docs/meta-pixel/implementation/gdpr" rel="noopener">Meta for Developers: General Data Protection Regulation (souhlas v Pixelu)</a></li>
+        <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02002L0058-20091219" rel="noopener">EUR-Lex: Směrnice 2002/58/ES o soukromí a elektronických komunikacích, čl. 5 odst. 3</a></li>
+        <li>Vlastní praxe ze správy Meta reklam e-shopů a vlastního e-shopu Zenko.cz</li>
+      </ul>
+    </div>
+    <div class="c278">
+      <img loading="lazy" decoding="async" src="/images/zdenek.webp" width="650" height="650" alt="Zdeněk Matuška" class="c279">
+      <div class="c280">
+        <div class="c179">O autorovi</div>
+        <div class="c281">Zdeněk Matuška</div>
+        <p class="c282">Marketingový stratég z Břeclavi. Spravuju Meta reklamy pro e-shopy a na vlastním e-shopu Zenko.cz mám Pixel a Conversions API nasazené přes Stape (server-side GTM).</p>
+        <div class="c283">
+          <a href="https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/" rel="noopener">LinkedIn ↗</a>
+          <a href="mailto:jsem@zdenekmatuska.cz">jsem@zdenekmatuska.cz</a>
+          <a href="tel:+420737462274">+420 737 462 274</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="c70">
+    <h2 class="c204">Mohlo by vás zajímat</h2>
+    <div class="c205">
+      <a href="https://www.zdenekmatuska.cz/sprava-reklam-na-facebooku/" class="c206">
+        <div class="c94">Služba</div>
+        <div class="c207">Správa reklam na Facebooku a Instagramu</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+      <a href="https://www.zdenekmatuska.cz/ga4/" class="c206">
+        <div class="c94">Článek</div>
+        <div class="c207">GA4 pro e-shop: nastavení nákupů krok za krokem</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+      <a href="https://www.zdenekmatuska.cz/proc-se-lisi-cisla/" class="c206">
+        <div class="c94">Článek</div>
+        <div class="c207">Proč Meta, Google Ads a GA4 ukazují jiná čísla</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="c221">
+    <div class="c97">
+      <h2 class="c223">Nevíte, jestli vám Pixel a Conversions API měří správně?</h2>
+      <p class="c284">Pošlete mi přístup do Events Manageru. Projdu deduplikaci, kvalitu párování a nákupy proti objednávkám z e-shopu a řeknu vám, co opravit jako první.</p>
+      <a href="https://www.zdenekmatuska.cz/kontakt/" class="c100">Napsat Zdeňkovi</a>
+    </div>
+  </section>
+
+  </main>
+  <footer class="c103">
+    <div class="c61">
+      <div class="c104">
+        <div class="c105">
+          <img loading="lazy" decoding="async" src="/images/logo-matuska.svg" width="258" height="52" alt="Zdeněk Matuška" class="c106">
+          <p class="c107">Marketingová strategie, affiliate a weby, které vydělávají.</p>
+        </div>
+        <div>
+          <h2 class="c108">Služby</h2>
+          <div class="c109">
+            <a href="https://www.zdenekmatuska.cz/affiliate-manazer/" class="c102">Affiliate manažer</a>
+            <a href="https://www.zdenekmatuska.cz/#sluzby" class="c102">Kompletní správa marketingu</a>
+            <a href="https://www.zdenekmatuska.cz/sprava-reklam-na-facebooku/" class="c102">Správa reklam na Facebooku</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-breclav/" class="c102">Tvorba webů</a>
+            <a href="https://www.zdenekmatuska.cz/#sluzby" class="c102">Audit marketingu a webu</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="c108">Blog a lokální služby</h2>
+          <div class="c109">
+            <a href="https://www.zdenekmatuska.cz/blog/" class="c102">Nejnovější články</a>
+            <a href="https://www.zdenekmatuska.cz/online-marketing-breclav/" class="c102">Online marketing Břeclav</a>
+            <a href="https://www.zdenekmatuska.cz/online-marketing-hodonin/" class="c102">Online marketing Hodonín</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-breclav/" class="c102">Tvorba webových stránek Břeclav</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-hodonin/" class="c102">Tvorba webových stránek Hodonín</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="c108">Kontakt</h2>
+          <div class="c109">
+            <a href="mailto:jsem@zdenekmatuska.cz" class="c102">jsem@zdenekmatuska.cz</a>
+            <a href="tel:+420737462274" class="c102">+420 737 462 274</a>
+            <a href="https://www.zdenekmatuska.cz/kontakt/" class="c102">Kontakt</a>
+            <a href="https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/" rel="noopener" class="c102">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="c110">© 2026 Zdeněk Matuška</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

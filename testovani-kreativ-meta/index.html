@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testování kreativ na Metě: hook rate, hold rate, kdy vypnout</title>
+<meta name="description" content="Jak testovat kreativy na Facebooku a Instagramu: vzorce pro hook rate a hold rate, sloupce v Ads Manageru, kolik utratit před verdiktem a kdy reklamu vypnout.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.zdenekmatuska.cz/testovani-kreativ-meta/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Zdeněk Matuška">
+<meta property="og:title" content="Testování kreativ na Metě: hook rate, hold rate, kdy vypnout">
+<meta property="og:description" content="Jak testovat kreativy na Facebooku a Instagramu: vzorce pro hook rate a hold rate, sloupce v Ads Manageru, kolik utratit před verdiktem a kdy reklamu vypnout.">
+<meta property="og:url" content="https://www.zdenekmatuska.cz/testovani-kreativ-meta/">
+<meta property="og:image" content="https://www.zdenekmatuska.cz/images/testovani-kreativ-meta.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.zdenekmatuska.cz/images/testovani-kreativ-meta.jpg">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-700-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=20261210a">
+<script src="/script.js" defer></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Testování kreativ na Metě: hook rate, hold rate a kdy reklamu vypnout", "description": "Jak testovat kreativy na Facebooku a Instagramu: vzorce pro hook rate a hold rate, sloupce v Ads Manageru, kolik utratit před verdiktem a kdy reklamu vypnout.", "image": "https://www.zdenekmatuska.cz/images/testovani-kreativ-meta.jpg", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "cs-CZ", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.zdenekmatuska.cz/testovani-kreativ-meta/"}, "author": {"@id": "https://www.zdenekmatuska.cz/#zdenek"}, "publisher": {"@id": "https://www.zdenekmatuska.cz/#zdenek"}}, {"@type": "Person", "@id": "https://www.zdenekmatuska.cz/#zdenek", "name": "Zdeněk Matuška", "jobTitle": "Marketingový stratég a affiliate manažer", "url": "https://www.zdenekmatuska.cz/", "email": "jsem@zdenekmatuska.cz", "telephone": "+420737462274", "image": "https://www.zdenekmatuska.cz/images/zdenek.webp", "knowsAbout": ["affiliate marketing", "výkonnostní marketing", "e-mail marketing", "Meta Ads"], "sameAs": ["https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domů", "item": "https://www.zdenekmatuska.cz/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.zdenekmatuska.cz/blog/"}, {"@type": "ListItem", "position": 3, "name": "Testování kreativ na Metě: hook rate, hold rate a kdy reklamu vypnout", "item": "https://www.zdenekmatuska.cz/testovani-kreativ-meta/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jaký hook rate je dobrý?", "acceptedAnswer": {"@type": "Answer", "text": "Žádný oficiální údaj od Mety neexistuje a hodnoty se liší podle oboru a umístění. Porovnávejte nové kreativy s vlastními současnými vítězi, to je jediné srovnání, které má smysl."}}, {"@type": "Question", "name": "Má smysl hook rate u statických obrázků?", "acceptedAnswer": {"@type": "Answer", "text": "Ne, 3s přehrání se týká jen videa. U obrázku a karuselu hodnoťte CTR (odkaz), cenu za nákup a ROAS."}}, {"@type": "Question", "name": "Kolik reklam dát do jedné sady?", "acceptedAnswer": {"@type": "Answer", "text": "Meta upozorňuje, že čím víc reklam a sad vytvoříte, tím méně se systém o každé naučí. Přidávejte nové kreativy po menších dávkách a slabé průběžně vypínejte."}}, {"@type": "Question", "name": "Je lepší A/B test, nebo nové reklamy v hlavní sadě?", "acceptedAnswer": {"@type": "Answer", "text": "A/B test dá čistší odpověď na jednu otázku, ale trvá minimálně týden. Pro běžné doplňování kreativ u menšího e-shopu stačí hlavní sada."}}, {"@type": "Question", "name": "Proč mi nová reklama skoro neutrácí?", "acceptedAnswer": {"@type": "Answer", "text": "Systém posílá peníze tam, kde čeká lepší výsledek, a ve sdílené sadě upřednostní osvědčené reklamy. Pokud nová kreativa za týden utratí jen pár desítek korun, otestujte ji samostatně nebo nástrojem A/B test."}}, {"@type": "Question", "name": "Kdy kreativu obnovit?", "acceptedAnswer": {"@type": "Answer", "text": "Když roste četnost a zároveň klesá CTR a zdražuje nákup, případně když Ads Manager ukáže stav Účinnost obsahu omezená nebo vyčerpaná."}}]}]}
+</script>
+</head>
+<body>
+<a href="#obsah" class="om-skip">Přeskočit na obsah</a>
+<div class="c1">
+
+  <nav class="c2 om-nav" aria-label="Hlavní navigace">
+    <div class="c3">
+      <a href="https://www.zdenekmatuska.cz/" class="c4">
+        <img src="/images/logo-matuska.svg" width="258" height="52" alt="Zdeněk Matuška" class="c266">
+      </a>
+      <button type="button" class="om-nav-toggle" aria-label="Otevřít menu" aria-expanded="false" aria-controls="om-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      <div class="c111 om-nav-links" id="om-menu">
+        <a href="https://www.zdenekmatuska.cz/affiliate-manazer/" class="c7">Affiliate manažer</a>
+        <a href="https://www.zdenekmatuska.cz/#sluzby" class="c7">Služby</a>
+        <a href="https://www.zdenekmatuska.cz/#reference" class="c7">Reference</a>
+        <a href="https://www.zdenekmatuska.cz/blog/" class="c112" aria-current="page">Blog</a>
+        <a href="https://www.zdenekmatuska.cz/kontakt/" class="c7">Kontakt</a>
+      </div>
+      <a href="https://www.zdenekmatuska.cz/kontakt/" class="c128">Napište mi</a>
+    </div>
+  </nav>
+
+  <main id="obsah">
+
+  <article class="om-article c267">
+    <div class="c268">
+      <a href="https://www.zdenekmatuska.cz/" class="c130">Domů</a> › <a href="https://www.zdenekmatuska.cz/blog/" class="c130">Blog</a> › <span class="c7">Testování kreativ</span>
+    </div>
+
+    <div class="c269">Meta reklama</div>
+    <h1 class="c270">Testování kreativ na Metě: hook rate, hold rate a kdy reklamu vypnout</h1>
+    <div class="c271">Zdeněk Matuška · 10. 12. 2026 · 10 minut čtení</div>
+
+    <img fetchpriority="high" decoding="async" src="/images/testovani-kreativ-meta.webp" width="1600" height="900" alt="Testování kreativ na Metě: dvě videa vedle sebe a sloupce hook rate a hold rate v Ads Manageru" class="c272">
+
+    <details class="om-toc">
+      <summary>Obsah článku <span class="om-plus" aria-hidden="true">+</span></summary>
+      <ol>
+        <li><a href="#proc-kreativa">Proč je kreativa hlavní páka</a></li>
+        <li><a href="#jak-testovat">Jak testovat kreativy na Metě: tři způsoby</a></li>
+        <li><a href="#metriky">Metriky a vzorce, které sleduju</a></li>
+        <li><a href="#kdy-hodnotit">Jak dlouho čekat a kolik utratit před verdiktem</a></li>
+        <li><a href="#kdy-vypnout">Kdy reklamu vypnout a kdy ji nechat</a></li>
+        <li><a href="#unava">Únava kreativ a četnost</a></li>
+        <li><a href="#co-menit">Co u kreativ obměňovat</a></li>
+        <li><a href="#sablona-briefu">Šablona briefu pro novou kreativu</a></li>
+        <li><a href="#caste-otazky">Časté otázky</a></li>
+        <li><a href="#shrnuti">Shrnutí</a></li>
+      </ol>
+    </details>
+<p><strong>Testování kreativ na Metě znamená pouštět nové reklamy proti současným vítězům a podle čísel rozhodnout, které nechat běžet. U videa se čte hook rate (kolik lidí se zastaví), hold rate (kolik jich vydrží), pak CTR a nakonec cena za nákup a ROAS. Verdikt dělejte po celých týdnech, ne po jednom dni.</strong> Celkový rámec, do kterého testování zapadá, najdete v průvodci <a href="https://www.zdenekmatuska.cz/meta-reklama-pro-eshop/" class="om-text-link">Meta reklama pro e-shop</a>.</p>
+    <p>Meta reklamy spravuju pro několik e-shopů a na vlastním Zenko.cz je platím ze svého. Nové kreativy přidávám přímo do hlavní sady jedné prodejní CBO kampaně. Na Zenku jsem vyzkoušel i druhou cestu, A/B test dvou videí ve dvou kampaních s malým rozpočtem. Níž popisuju obě cesty i sloupce pro hook rate a hold rate, které sleduju v Ads Manageru.</p>
+
+    <h2 id="proc-kreativa">Proč je kreativa hlavní páka</h2>
+    <p>Kreativa dnes na Metě rozhoduje o výsledku víc než cílení, protože právě podle ní systém hledá, komu reklamu ukázat. Cílení se za poslední roky hodně zjednodušilo. Široké publikum, Advantage+ a jedna kampaň s rozpočtem na úrovni kampaně dnes zvládnou najít kupující samy. Video o únavě po obědě si najde jiné lidi než video o sportovní regeneraci, i když cílení necháte stejné.</p>
+    <p>Druhý důvod: kreativa se opotřebovává (víc v kapitole o únavě). Kdo nedodává nové kreativy, za pár měsíců platí víc za stejné objednávky.</p>
+
+    <h2 id="jak-testovat">Jak testovat kreativy na Metě: tři způsoby</h2>
+    <p>Kreativy na Metě můžete testovat nástrojem A/B test, přidáváním nových reklam do hlavní sady, nebo v samostatné testovací kampani.</p>
+    <h3>1. Nástroj A/B test od Mety</h3>
+    <p>Duplikujete kampaň, sadu reklam nebo reklamu a změníte jednu proměnnou. Meta rozdělí publikum tak, aby nikdo neviděl obě verze, a vítěze určí podle ceny za výsledek. Doporučuje testovat jen jednu proměnnou, dát oběma verzím stejný rozpočet a nechat test běžet aspoň 7 dní. Test lze naplánovat na 1 až 30 dní. Kratší testy podle Mety můžou dát neprůkazné výsledky.</p>
+    <h3>2. Nové reklamy do hlavní sady (můj postup)</h3>
+    <p>Mám jednu prodejní CBO kampaň a nové kreativy přidávám do hlavní sady vedle současných vítězů. Systém sám rozhodne, kam pošle peníze. Kreativa, která neumí prodávat, dostane málo zobrazení a já ji po čase vypnu. Ta, která prodává, si rozpočet vezme. Jak takovou kampaň postavit, rozepisuju ve článku o <a href="https://www.zdenekmatuska.cz/struktura-kampani-meta/" class="om-text-link">struktuře kampaní na Metě</a>.</p>
+    <h3>3. Samostatná testovací kampaň</h3>
+    <p>Malá kampaň jen pro nové kreativy, vítězové se pak přesouvají do hlavní. Každá kreativa dostane férovou šanci, protože nesoupeří s osvědčenými reklamami. Rozpočet se ale drobí a každá další kampaň se musí učit znovu.</p>
+
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th></th><th>A/B test Mety</th><th>Nové reklamy do hlavní sady</th><th>Testovací kampaň</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Plusy</strong></td><td>Čisté rozdělení publika, stejný rozpočet, vítěz podle ceny za výsledek</td><td>Testuje v reálných podmínkách, rozpočet se nedrobí, nová kreativa hned může prodávat</td><td>Každá kreativa dostane rozpočet, nezapadne vedle vítězů</td></tr>
+          <tr><td><strong>Minusy</strong></td><td>Minimálně týden, potřebuje rozpočet na dvě verze, testuje jen jednu proměnnou</td><td>Nejde o čistý test, systém upřednostní některé reklamy a jiné skoro neukáže</td><td>Rozdrobený rozpočet, další kampaň ve fázi učení, výsledky se po přesunu můžou změnit</td></tr>
+          <tr><td><strong>Kdy použít</strong></td><td>Chcete jasnou odpověď na jednu otázku: hook A, nebo hook B</td><td>Běžný provoz e-shopu, průběžné doplňování kreativ</td><td>Velký rozpočet a hodně nových kreativ naráz</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Meta výslovně nedoporučuje testovat ručním zapínáním a vypínáním sad a kampaní, protože se publika můžou překrývat a výsledky jsou nespolehlivé. Na jasnou odpověď použijte jejich A/B test, pro běžný provoz stačí nové reklamy v hlavní sadě.</p>
+    <p>Na Zenku jsem A/B test dvou videí pouštěl jako dvě samostatné kampaně s malým rozpočtem. Ukázal hlavně to, že při malém rozpočtu nákupů přibývá pomalu, takže se vyplatí dívat se i na metriky výš v trychtýři.</p>
+
+    <h2 id="metriky">Metriky a vzorce, které sleduju</h2>
+    <p>U videoreklamy se metriky čtou odshora dolů: hook rate, hold rate, CTR, cena za nákup (CPA) a ROAS. Když lidé neprojdou prvním patrem, nemá smysl řešit další.</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th>Metrika</th><th>Vzorec</th><th>Sloupce v Ads Manageru</th><th>Co prozradí</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Hook rate</strong></td><td>3s přehrání ÷ zobrazení</td><td>Přehrání 3 s videa, Zobrazení</td><td>Jestli první vteřiny zastaví scrollování</td></tr>
+          <tr><td><strong>Hold rate</strong></td><td>ThruPlay ÷ 3s přehrání</td><td>ThruPlay, Přehrání 3 s videa</td><td>Jestli video drží pozornost i po úvodu</td></tr>
+          <tr><td><strong>CTR (odkaz)</strong></td><td>kliknutí na odkaz ÷ zobrazení</td><td>CTR (míra prokliku odkazu)</td><td>Jestli reklama přesvědčí ke kliknutí</td></tr>
+          <tr><td><strong>CPA</strong></td><td>útrata ÷ počet nákupů</td><td>Cena za výsledek (při optimalizaci na nákup)</td><td>Kolik stojí jedna objednávka</td></tr>
+          <tr><td><strong>ROAS</strong></td><td>hodnota nákupů ÷ útrata</td><td>ROAS z nákupů</td><td>Kolik korun tržby přinese jedna koruna v reklamě</td></tr>
+          <tr><td><strong>Četnost</strong></td><td>zobrazení ÷ dosah</td><td>Četnost</td><td>Kolikrát reklamu viděl průměrný člověk</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Metriky videa najdete přes Sloupce a předvolbu Zájem o video. Hook rate a hold rate si založte jako vlastní metriky (Přizpůsobit sloupce, Vytvořit vlastní metriku).</p>
+    <h3>Na co si dát pozor u definic</h3>
+    <ul>
+      <li><strong>Přehrání 3 s videa</strong> Meta počítá jako přehrání aspoň na 3 sekundy, u kratšího videa skoro celé. Opakované přehrávání v rámci jednoho zobrazení se nepočítá.</li>
+      <li><strong>ThruPlay</strong> je přehrání do konce, nebo aspoň 15 sekund. U videa kratšího než 15 sekund tedy hold rate znamená podíl lidí, kteří dokoukali do konce. Proto porovnávejte hold rate jen u videí podobné délky.</li>
+      <li>Pokud chcete jemnější pohled, Meta nabízí i přehrání 25, 50, 75, 95 a 100 % videa. Ukážou, kde přesně lidé odcházejí.</li>
+    </ul>
+    <h3>Jak metriky číst dohromady</h3>
+    <ul>
+      <li><strong>Nízký hook rate:</strong> problém je v prvních vteřinách. Vyměňte úvodní záběr nebo první větu, zbytek videa můžete nechat.</li>
+      <li><strong>Dobrý hook, slabý hold:</strong> úvod slibuje něco, co video nedodá, nebo je tempo pomalé. Zkraťte střed.</li>
+      <li><strong>Dobrý hook i hold, nízké CTR:</strong> chybí důvod kliknout. Ukažte produkt, cenu nebo nabídku a řekněte, co má člověk udělat.</li>
+      <li><strong>Dobré CTR, drahý nákup:</strong> problém bývá na webu nebo v nabídce.</li>
+    </ul>
+    <p>Hook rate ani hold rate neplatí faktury. Rozhoduje cena za nákup a ROAS. Video s nižším hook rate, které prodává levněji, vyhrává. Kolik ROAS potřebujete, spočítáte z marže v článku o <a href="https://www.zdenekmatuska.cz/roas-pno/" class="om-text-link">ROAS a PNO</a>. Čísla z Ads Manageru navíc vždy kontroluju proti objednávkám v e-shopu, protože atribuce Mety a skutečné objednávky se nikdy úplně neshodují. Které sloupce sledovat jako majitel, rozebírám v návodu, <a href="https://www.zdenekmatuska.cz/vysledky-meta-reklam/" class="om-text-link">jak číst výsledky reklam na Facebooku</a>.</p>
+
+    <h2 id="kdy-hodnotit">Jak dlouho čekat a kolik utratit před verdiktem</h2>
+    <p>Novou kreativu hodnoťte nejdřív po týdnu a o nákupech rozhodujte až s dostatkem dat. Meta uvádí, že sada reklam obvykle opustí fázi učení po zhruba 50 výsledcích v týdnu od poslední významné úpravy. Ve fázi učení bývá cena za výsledek vyšší a výkon kolísá, takže výsledky nemusí odpovídat tomu, jak si reklama povede později. Úpravy během učení navíc učení spouštějí znovu.</p>
+    <p>Pro malý e-shop z toho plyne:</p>
+    <ol class="om-steps">
+      <li><span class="om-steps-t">Krok 1</span><strong>Hook rate a hold rate čtěte dřív.</strong> Zobrazení přibývají rychle, nákupy pomalu.</li>
+      <li><span class="om-steps-t">Krok 2</span><strong>O nákupech nerozhodujte po pár kusech.</strong> Rozdíl mezi 3 a 5 objednávkami může být čistá náhoda. Dokud má každá reklama jednotky nákupů, berte výsledek jako náznak.</li>
+      <li><span class="om-steps-t">Krok 3</span><strong>Hodnoťte celé týdny.</strong> Meta u A/B testů doporučuje minimálně 7 dní a u delšího rozhodování zákazníků i víc. Stejně je rozumné posuzovat i nové reklamy v hlavní sadě, protože nákupy se během týdne nerozkládají rovnoměrně.</li>
+    </ol>
+    <p><strong>Orientační limit útraty (praktická zkratka, ne doporučení Mety):</strong> novou reklamu, která utratila zhruba dvojnásobek až trojnásobek vaší cílové CPA a nepřinesla žádný nákup, můžete vypnout. Ilustrační příklad: cílová CPA je 400 Kč, reklama utratila 1 000 Kč a nemá žádnou objednávku. Tady už je rozumné ji vypnout. Když utratila 300 Kč, ještě nevíte nic. Cílovou CPA odvoďte z marže, ne z odhadu.</p>
+    
+    <h2 id="kdy-vypnout">Kdy reklamu vypnout a kdy ji nechat</h2>
+    <p>Reklamu vypněte, až když prokazatelně prodává hůř než ostatní. Typicky když:</p>
+    <ul>
+      <li>utratila dvoj- až trojnásobek cílové CPA bez nákupu (limit výše),</li>
+      <li>po víc než týdnu drží CPA výrazně nad cílem a jiná reklama ve stejné sadě prodává levněji,</li>
+      <li>má výrazně horší hook rate než ostatní a zároveň nic neprodává.</li>
+    </ul>
+    <p>Nevypínám reklamu jen proto, že je stará. Když běží půl roku a pořád prodává se ziskem, nechávám ji běžet. Stejně to vidí i Meta. Když hlásí únavu kreativy, doporučuje vytvořit novou reklamu s výrazně odlišným obrázkem nebo videem a původní podle ní nepozastavovat ani nevypínat.</p>
+    <p>Rozpočet měním o 10–20 % podle výsledků za poslední 3 dny a jednotlivé reklamy soudím po týdnech. Další typické důvody, proč výsledky padají, shrnuje článek <a href="https://www.zdenekmatuska.cz/proc-meta-reklama-nefunguje/" class="om-text-link">proč Meta reklama nefunguje</a>.</p>
+
+    <h2 id="unava">Únava kreativ a četnost</h2>
+    <p>Únava kreativy znamená, že lidé viděli stejnou reklamu tolikrát, že na ni přestávají reagovat a cena za výsledek roste. Četnost je průměrný počet zobrazení reklamy na jeden účet, tedy zobrazení ÷ dosah. Meta uvádí, že u sady reklam mívá průměrně hodnotu 1 až 2, podle rozpočtu, velikosti publika a plánu může být ale výrazně vyšší. Varovný signál podle Mety je, když četnost roste a výkon klesá.</p>
+    <p>Ads Manager má pro únavu i vlastní stavy ve sloupci Doručování:</p>
+    <ul>
+      <li><strong>Účinnost obsahu omezená:</strong> lidé viděli stejný obsah mockrát a cena za výsledek je vyšší než u dřívějších reklam, ale méně než dvojnásobná.</li>
+      <li><strong>Účinnost obsahu vyčerpaná:</strong> cena za výsledek je dvojnásobná nebo vyšší.</li>
+    </ul>
+    <p>Doporučení k únavě jsou ale podle Mety dostupná jen pro sady s jednou kreativou (až na výjimky, třeba reklamy z katalogu), takže ve sdílené sadě s více reklamami se na ně nespoléhejte. Tam únavu hlídejte sami: týden po týdnu porovnávejte u každé reklamy četnost, CTR a cenu za nákup.</p>
+    <p>Co s tím: přidejte novou kreativu, která se od původní podstatně liší. Jiný úvod stejného videa často nestačí, protože lidé poznají produkt a záběry.</p>
+
+    <h2 id="co-menit">Co u kreativ obměňovat</h2>
+    <p>Obměňujte hook, úhel a formát, protože právě ty mění, koho reklama osloví. Drobnosti jako barva tlačítka výsledek skoro nepohnou.</p>
+    <ul>
+      <li><strong>Hook:</strong> první 3 vteřiny. Otázka, problém, výsledek, nečekaný záběr. Nejlevnější test, stačí přestříhat začátek.</li>
+      <li><strong>Úhel (angle):</strong> proč by si to měl člověk koupit. Úspora času, zdraví, dárek, cena, srovnání s alternativou. Každý úhel osloví jinou skupinu lidí.</li>
+      <li><strong>Formát:</strong> video na výšku, statický obrázek, karusel, video od zákazníka. Obsah od skutečných lidí rozebírám v článku o <a href="https://www.zdenekmatuska.cz/ugc/" class="om-text-link">UGC v reklamě e-shopu</a>.</li>
+    </ul>
+    <p>Rozumné pořadí: když najdete úhel, který prodává, natočte k němu několik různých hooků. Když hooky přestanou fungovat, přejděte na nový úhel.</p>
+
+    <h2 id="sablona-briefu">Šablona briefu pro novou kreativu</h2>
+    <p>Brief kreativy je krátký zápis hypotézy, testované proměnné a metriky úspěchu ještě před natáčením. Díky němu po týdnu poznáte, co jste vlastně testovali.</p>
+    <div class="om-scroll" tabindex="0" role="region" aria-label="Tabulka, dá se posouvat do stran">
+      <table>
+        <thead><tr><th>Pole</th><th>Co doplnit</th><th>Příklad</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Název reklamy</strong></td><td>Úhel, hook, formát, datum</td><td>MATCHA-kava_otazka_video9x16_2026-12</td></tr>
+          <tr><td><strong>Hypotéza</strong></td><td>Co čekáte a proč</td><td>Otázka v úvodu zvedne hook rate oproti záběru produktu</td></tr>
+          <tr><td><strong>Testovaná proměnná</strong></td><td>Jen jedna</td><td>Hook (zbytek videa stejný)</td></tr>
+          <tr><td><strong>Úhel</strong></td><td>Hlavní důvod ke koupi</td><td>Matcha jako náhrada odpolední kávy</td></tr>
+          <tr><td><strong>Hook (0–3 s)</strong></td><td>Přesný text a záběr</td><td>„Kolikátou kávu dnes pijete?“ + záběr na hrnek</td></tr>
+          <tr><td><strong>Jádro (3–15 s)</strong></td><td>Důkaz, ukázka, užitek</td><td>Příprava za 30 sekund, jak chutná</td></tr>
+          <tr><td><strong>Výzva k akci</strong></td><td>Co má divák udělat</td><td>Objednejte na webu, doprava zdarma od…</td></tr>
+          <tr><td><strong>Formát a délka</strong></td><td>Poměr stran, sekundy</td><td>9:16, 20 s, titulky</td></tr>
+          <tr><td><strong>Metrika úspěchu</strong></td><td>Podle čeho rozhodnete</td><td>Hook rate nad současným vítězem, CPA pod cílem</td></tr>
+          <tr><td><strong>Limit útraty</strong></td><td>Kdy vypnout bez nákupu</td><td>2–3× cílová CPA</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="caste-otazky">Časté otázky</h2>
+    <p><strong>Jaký hook rate je dobrý?</strong> Žádný oficiální údaj od Mety neexistuje a hodnoty se liší podle oboru a umístění. Porovnávejte nové kreativy s vlastními současnými vítězi, to je jediné srovnání, které má smysl.</p>
+    <p><strong>Má smysl hook rate u statických obrázků?</strong> Ne, 3s přehrání se týká jen videa. U obrázku a karuselu hodnoťte CTR (odkaz), cenu za nákup a ROAS.</p>
+    <p><strong>Kolik reklam dát do jedné sady?</strong> Meta upozorňuje, že čím víc reklam a sad vytvoříte, tím méně se systém o každé naučí. Přidávejte nové kreativy po menších dávkách a slabé průběžně vypínejte.</p>
+    <p><strong>Je lepší A/B test, nebo nové reklamy v hlavní sadě?</strong> A/B test dá čistší odpověď na jednu otázku, ale trvá minimálně týden. Pro běžné doplňování kreativ u menšího e-shopu stačí hlavní sada.</p>
+    <p><strong>Proč mi nová reklama skoro neutrácí?</strong> Systém posílá peníze tam, kde čeká lepší výsledek, a ve sdílené sadě upřednostní osvědčené reklamy. Pokud nová kreativa za týden utratí jen pár desítek korun, otestujte ji samostatně nebo nástrojem A/B test.</p>
+    <p><strong>Kdy kreativu obnovit?</strong> Když roste četnost a zároveň klesá CTR a zdražuje nákup, případně když Ads Manager ukáže stav Účinnost obsahu omezená nebo vyčerpaná.</p>
+
+    <h2 id="shrnuti">Shrnutí</h2>
+    <p>Kreativy testujte průběžně, ne jednou za čtvrtletí. U videa čtěte hook rate, pak hold rate, CTR a nakonec cenu za nákup a ROAS. Hodnoťte celé týdny, reklamu bez nákupu vypněte po útratě dvoj- až trojnásobku cílové CPA a vítěze nevypínejte jen kvůli věku. Když roste četnost a výsledky klesají, dodejte novou kreativu, která se od staré opravdu liší. Pokud na to nemáte čas, podívejte se na <a href="https://www.zdenekmatuska.cz/sprava-reklam-na-facebooku/" class="om-text-link">správu reklam na Facebooku a Instagramu</a>.</p>
+
+    <div class="c276">
+      <h3 class="c277">Zdroje</h3>
+      <ul>
+        <li><a href="https://www.facebook.com/business/help/1738164643098669" rel="noopener">Meta Business Help Center: A/B testování reklam na platformách společnosti Meta</a></li>
+        <li><a href="https://www.facebook.com/business/help/290009911394576" rel="noopener">Meta Business Help Center: Doporučené postupy k A/B testům v Meta Správci reklam</a></li>
+        <li><a href="https://www.facebook.com/business/help/1792720544284355" rel="noopener">Meta Business Help Center: Metriky videoreklam na Facebooku a Instagramu</a></li>
+        <li><a href="https://www.facebook.com/business/help/112167992830700" rel="noopener">Meta Business Help Center: Fáze učení se u sad reklam</a></li>
+        <li><a href="https://www.facebook.com/business/help/1346816142327858" rel="noopener">Meta Business Help Center: Doporučení k vyčerpání účinnosti obsahu</a></li>
+        <li><a href="https://www.facebook.com/business/help/1546570362238584" rel="noopener">Meta Business Help Center: Četnost</a></li>
+        <li>Vlastní praxe ze správy Meta reklam e-shopů a vlastního e-shopu Zenko.cz</li>
+      </ul>
+    </div>
+    <div class="c278">
+      <img loading="lazy" decoding="async" src="/images/zdenek.webp" width="650" height="650" alt="Zdeněk Matuška" class="c279">
+      <div class="c280">
+        <div class="c179">O autorovi</div>
+        <div class="c281">Zdeněk Matuška</div>
+        <p class="c282">Marketingový stratég z Břeclavi. Spravuju Meta reklamy pro e-shopy, mimo jiné pro vinařství Kosík a Skoupil, a na vlastním e-shopu Zenko.cz testuju video kreativy za své peníze.</p>
+        <div class="c283">
+          <a href="https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/" rel="noopener">LinkedIn ↗</a>
+          <a href="mailto:jsem@zdenekmatuska.cz">jsem@zdenekmatuska.cz</a>
+          <a href="tel:+420737462274">+420 737 462 274</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="c70">
+    <h2 class="c204">Mohlo by vás zajímat</h2>
+    <div class="c205">
+      <a href="https://www.zdenekmatuska.cz/sprava-reklam-na-facebooku/" class="c206">
+        <div class="c94">Služba</div>
+        <div class="c207">Správa reklam na Facebooku a Instagramu</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+      <a href="https://www.zdenekmatuska.cz/struktura-kampani-meta/" class="c206">
+        <div class="c94">Článek</div>
+        <div class="c207">Struktura kampaní na Metě: jedna CBO kampaň</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+      <a href="https://www.zdenekmatuska.cz/vysledky-meta-reklam/" class="c206">
+        <div class="c94">Článek</div>
+        <div class="c207">Jak číst výsledky reklam na Facebooku</div>
+        <span class="c52">Číst dál →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="c221">
+    <div class="c97">
+      <h2 class="c223">Nevíte, které reklamy vypnout a které nechat běžet?</h2>
+      <p class="c284">Pošlete mi přístup do Ads Manageru. Projdu vaše kreativy podle hook rate, hold rate a ceny za nákup a řeknu vám, co vypnout, co nechat a co natočit dál.</p>
+      <a href="https://www.zdenekmatuska.cz/kontakt/" class="c100">Napsat Zdeňkovi</a>
+    </div>
+  </section>
+
+  </main>
+  <footer class="c103">
+    <div class="c61">
+      <div class="c104">
+        <div class="c105">
+          <img loading="lazy" decoding="async" src="/images/logo-matuska.svg" width="258" height="52" alt="Zdeněk Matuška" class="c106">
+          <p class="c107">Marketingová strategie, affiliate a weby, které vydělávají.</p>
+        </div>
+        <div>
+          <h2 class="c108">Služby</h2>
+          <div class="c109">
+            <a href="https://www.zdenekmatuska.cz/affiliate-manazer/" class="c102">Affiliate manažer</a>
+            <a href="https://www.zdenekmatuska.cz/#sluzby" class="c102">Kompletní správa marketingu</a>
+            <a href="https://www.zdenekmatuska.cz/sprava-reklam-na-facebooku/" class="c102">Správa reklam na Facebooku</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-breclav/" class="c102">Tvorba webů</a>
+            <a href="https://www.zdenekmatuska.cz/#sluzby" class="c102">Audit marketingu a webu</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="c108">Blog a lokální služby</h2>
+          <div class="c109">
+            <a href="https://www.zdenekmatuska.cz/blog/" class="c102">Nejnovější články</a>
+            <a href="https://www.zdenekmatuska.cz/online-marketing-breclav/" class="c102">Online marketing Břeclav</a>
+            <a href="https://www.zdenekmatuska.cz/online-marketing-hodonin/" class="c102">Online marketing Hodonín</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-breclav/" class="c102">Tvorba webových stránek Břeclav</a>
+            <a href="https://www.zdenekmatuska.cz/tvorba-webovych-stranek-hodonin/" class="c102">Tvorba webových stránek Hodonín</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="c108">Kontakt</h2>
+          <div class="c109">
+            <a href="mailto:jsem@zdenekmatuska.cz" class="c102">jsem@zdenekmatuska.cz</a>
+            <a href="tel:+420737462274" class="c102">+420 737 462 274</a>
+            <a href="https://www.zdenekmatuska.cz/kontakt/" class="c102">Kontakt</a>
+            <a href="https://www.linkedin.com/in/zden%C4%9Bk-matu%C5%A1ka-917a67123/" rel="noopener" class="c102">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="c110">© 2026 Zdeněk Matuška</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
